@@ -3,7 +3,7 @@ id: T-267
 title: 启动核对失败且未绑定 native session 的已停止 attempt 无法回收
 type: build
 status: open
-blocked_by: []
+blocked_by: [T-278]
 claimed_by:
 supersedes:
 ready: no
@@ -28,3 +28,7 @@ BLOCKED：T-250 无法回收。身份校验属于门禁边界，修复方案须�
 ## 2026-11-09 状态
 
 仍 BLOCKED：修复需要改门禁的身份校验边界，属于“验收条件或权限改变”，须用户裁定，本轮不做。a2a+T-250-1 与 a2a+T-266-1 两个 attempt 仍为 claimed（worker 已不在），T-250 已由主控在主线直接完成并提交，T-266 已按根因关闭；两条门禁记录留待本票裁定后回收，没有手改正式数据库。
+
+## 2026-11-19 状态
+
+T-277 已定（用户 2026-11-19：“按甲定”）：进程确认已不在就能回收。本票的修复并入 T-278，随 T-278 关闭；不单独开工。
