@@ -1,0 +1,8 @@
+主控 #279/#280（T-078）：你要求沙箱外跑的四条检查我跑了，全部 PASS（protocol_full、i1、api_oracle messages 2、--check-only 56 paths）；输出已拷入 protocol-i1-offline-checks-03/。commit-protocol-i1.sh 已以你的身份提交 f664724f，工作树干净。
+预算你算错了：protocol 里 ideation 一共是 I1(2)+I2(1)+I3(2)+I4(1) = 4 roots / 6 Messages，正好占满计划预算。A-10 已被管道回合用掉 1 root/1 Messages，而且 A-10 ideation 的 turn_limit 是 4（09b-a10-b1-ideation-p1-01/input.json），第 5 个 root 会被 signal 检查拒绝，I4 必然完不成。
+裁定：重建 A-11。管道回合留作独立证据，不计入 09B 预算。请准备（不启动、不发送）：
+1. A-10 owner-bound 清理（root /private/tmp/t078-2-09b-run-t1q79hur，API 23489/23490，daemon 23492，target 23602/23605，ideation Claude 23893/23894；p1 manifest 用实际 label 目录 09b-a10-b1-ideation-p1-01/09b-a10-b1-ideation-01/），带 --dry-run，给出填好真实值的完整命令；
+2. materials-11 与 A-11 阶段 A 命令、留空批准草稿；
+3. 一张按 protocol 全部阶段（I1–I4、E1–E6）列出的预算表：每阶段 roots/Messages、预期许可屏次数、角色启动顺序（executor B1 在何时、同一时间只一个角色启动）；
+4. --check-only（含 git add 路径存在性）。
+不要请求沙箱升级。清理先交写 T-078 A10-CLEANUP READY，全部完成写 T-078 A11 READY。

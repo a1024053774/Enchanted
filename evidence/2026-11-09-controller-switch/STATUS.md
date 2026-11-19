@@ -13,3 +13,4 @@
 2026-11-09T14:26:34.618201+00:00 T-250 BLOCKED：正常重启后进程已停止，native_session=null 的身份冲突仍拒绝回收；已开 T-267，未改门禁或正式数据。后台正常恢复 PID 80941。
 
 2026-11-09T14:42:21.466549+00:00 T-266 BLOCKED：a2 干净副本四组外部证据 PASS，但原生14:36:31回合结束后后台 active.nativeTurn=null、start_missing=true，主控结果 #174 仍排队；CU切换停滞，未盲发Enter/Stop。尚未提交或独立审查。需恢复可核对的输入/回合状态。
+2026-11-09T16:23:28+00:00 T-269 INCOMPLETE：a6e9b6723 已提交（索引 + launchEvents，两次只读审查；回归对照无差异）；已打包并验签，包在 /var/folders/7v/58svbpnj5k91zdnm5zggb38h0000gn/T/a2a-build-t269-20261109-01/Enchanted.app。敏感路径，等用户批准后再安装、重启后台。T-266 a2 未提交的候选已备份到父会话的临时目录。

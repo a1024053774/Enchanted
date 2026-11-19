@@ -1,0 +1,1107 @@
+{
+  "command": [
+    "/Applications/Enchanted.app/Contents/MacOS/Enchanted",
+    "/Applications/Enchanted.app/Contents/Resources/app/src/gates/cli.ts",
+    "--state",
+    "/Users/luckye/Library/Application Support/a2a-orchestrator",
+    "status",
+    "--task",
+    "a2a+T-258-1"
+  ],
+  "exit_code": 0,
+  "result": {
+    "ok": true,
+    "task": {
+      "task_id": "a2a+T-258-1",
+      "name": "T-258-1",
+      "title": "T-258-1",
+      "project_id": "a2a",
+      "repo": "/Users/luckye/Documents/Code/a2a",
+      "integration_ref": "refs/heads/main",
+      "card_snapshot_id": "99d90733-ccff-4eca-92c1-184445cd30f7",
+      "card_version": 4,
+      "card": {
+        "id": "T-258-1",
+        "source": {
+          "ticket": "/Users/luckye/Documents/Code/a2a/.project-map/tickets/T-258-codex-late-session-startup-failure-sticky.md",
+          "ready_rev": 1
+        },
+        "goal": "T-258 恢复交付（T-259 安装后新基线）。只恢复已测修复与精简证据，不做新实现。用户当前原话：“批准合入、安装并继续（推荐）”；随后：“以后再遇到这种合入我同意,不用等我,然后我截图中提到的几个问题也要开票修复”。安装与授权证据在主仓库 evidence/2026-11-08-batch34/T-259/controller-install/；旧 T-258 准备 attempt 3bba04f2 已经唯一 reclaim 入口成功回收，后台现为已审查 T-259 2083f72，新 main 已包含该修复。你是受管 worker，仍只负责 T-258。你不是代码库唯一参与者，不能撤销他人的改动。worker/reviewer 沿用 Codex gpt-6-astra xhigh 普通速度，不启动 Claude，不 push。\n\n先读 AGENTS.md、REVIEW.md、source.ticket 和旧候选 49c7b9a9435f68aec38a862125b8f00220b9b3af 中 RESULTS-FINAL.md / SELF-CHECK-FINAL.md。按 project-map、evidence-first-testing、document-writing 和两项 review skill 的适用要求自查；正式独立审查由主控安排。旧报告、日志、工作树与引用不删除或改写；冻结 acceptance/**、REVIEW.md、任务卡及 .project-map 不修改。\n\n只从 49c7b9a9435f68aec38a862125b8f00220b9b3af 读取并恢复三个文件：workbench/src/panes.ts、workbench/tests/test_t258_codex_late_start.ts、workbench/tests/test_t258_codex_late_start_e2e.py。逐文件核对它们与已测 4c93144df22d486a2d9bf3e948b3e7084723ae6e 一致；与当前基线冲突或出现实际新缺陷时先 issue，不自行加兼容逻辑。不 cherry-pick 整个旧提交、旧身份尾注或兆字节证据。questions.ts 本次没有已知修改需要。\n\n核心契约：仅合法原始 UPS、可信 root rollout/current turn、当前 attempt/fence/spec 及进程身份一致时恢复唯一 native_session_unbound；reviewer 另核对当前 review、原 worker、candidate/verification 及独立会话身份。异步观察前后都核对；不能扫描即清错、重发输入、延长期限或弱化不可信 hook。此三个文件是既有修复，此卡不扩大为 T-249/250/260/261/262。\n\n重要版本边界：新基线的 core.ts 含 T-259，所以整个产品输入与旧 4c93144df 不再等价。旧真实 CLI 八项通过只能作为历史来源，不能冒用为当前集成验收。主控会在你的最终冻结候选上重新运行真实 Codex CLI 的父版红态与候选绿态（本地 Responses 驱动），你不要启动额外真实 CLI 或改主控探针/正式后台。你负责在新基线跑 117 项模块及同模块父版/不安全恢复反例，T-257 与 native-origin 定向回归；主控与独立审查负责新冻结候选最终入口验证。门禁会重跑 completion condition。\n\n证据只存精简中文 RESULTS、原始来源索引和必要小脚本/输入；每个测试留命令、代码版本、每案名称及成败、退出码、失败业务断言和清理状态，不重复 dump 整个 pane/数据库。旧证据可 git show 49c7b9a...:<路径> 只读；主控旧真实入口汇总在 /Users/luckye/Documents/Code/a2a/evidence/2026-11-08-batch34/T-258/controller/e2e-mcp-results-01.json。旧 SIGSTOP 探针仍 INCOMPLETE/NO_GO，不算红态。依赖通过 worktree 父目录已有 node_modules 只读解析，不安装或改写依赖/global config；自己创建的夹具先留状态再清理。\n\n所有 exec 外层 cwd 仅为自己的受管 worktree；git show 可以读取旧提交，其他路径只读。产品与测试只写本卡 allow 路径。完成最小恢复、模块证据和来源报告后提交并显式 submit 当前完整 SHA 一次，queued 不等于受理；报告清楚主控真实入口、独立审查尚未完成，不自称整票 PASS。不运行 verify/integrate/自动 run。主控将在提交冻结后补实际入口并继续审查与集成。",
+        "non_goals": [
+          "不实现T249/T250、不修T255/T256",
+          "不修改正式后台/安装包、用户hc或全局配置",
+          "不改变冻结验收或角色权限",
+          "不通过延长期限、自动重发输入或一概清空失败绕过缺陷",
+          "不增加依赖、公开接口、schema或migration，不push"
+        ],
+        "paths": {
+          "allow": [
+            "workbench/src/panes.ts",
+            "workbench/tests/test_t258_codex_late_start.ts",
+            "workbench/tests/test_t258_codex_late_start_e2e.py",
+            "evidence/2026-11-08-batch34/T-258/worker/"
+          ],
+          "deny": [
+            "acceptance/",
+            "REVIEW.md",
+            ".project-map/",
+            "workbench/app/",
+            "workbench/src/gates/",
+            "workbench/src/credentials.ts",
+            "workbench/src/desktopCredentials.ts"
+          ]
+        },
+        "oracle_paths": [
+          ".project-map/tickets/T-258-codex-late-session-startup-failure-sticky.md",
+          "workbench/tests/test_t257_codex_stop_continuation.ts",
+          "workbench/tests/test_t257_codex_stop_continuation_e2e.py"
+        ],
+        "completion_conditions": [
+          {
+            "argv": [
+              "/opt/homebrew/Cellar/node/26.5.0/bin/node",
+              "--test",
+              "workbench/tests/test_t258_codex_late_start.ts"
+            ]
+          }
+        ],
+        "red_commands": [],
+        "task_type": "后端逻辑",
+        "repair_target": null,
+        "complexity": "L",
+        "executor": {
+          "cli": "Codex",
+          "model": "gpt-6-astra",
+          "effort": "xhigh"
+        },
+        "base_commit": null,
+        "writer": null
+      },
+      "base_commit": "6bdc629da2c930ce201632a49bf5476b6b7ed7dc",
+      "state": "submitted",
+      "spec_rev": 4,
+      "fence": 4,
+      "current_attempt": {
+        "task_id": "a2a+T-258-1",
+        "attempt_id": "7043f6b6-95a1-403d-a487-4587e2c02d62",
+        "session_id": "a5b9c655-b08c-4fda-84e2-9fbbcfca0280",
+        "fence": 4,
+        "spec_rev": 4,
+        "thread_id": "40f0efc7-813c-4b0a-ad2f-5b3cadf7096e",
+        "runtime_mode": "workspace-write",
+        "turn_id": "01a1bdc9-8300-7c63-b37b-eb8cdee8bad3",
+        "runtime_identity": {
+          "launch": "499cc4a4-7a98-4dab-9796-8d27037c9128",
+          "thread": "40f0efc7-813c-4b0a-ad2f-5b3cadf7096e",
+          "shell_pid": 20779,
+          "leader_pid": 20781,
+          "native_session": "01a1bdc8-9151-7123-bb97-7845a74f41ef"
+        },
+        "workspace": "/Users/luckye/Library/Application Support/a2a-orchestrator/worktrees/a2a/T-258-1-a4",
+        "base_commit": "172b2f17566f923b2e0be8f7d21fc0b189b83fa2",
+        "card_snapshot_id": "5d4f7443-a653-4ffe-bd0f-6b4d084e29c6",
+        "reclaimed": false,
+        "owner": "a2a+T-258-1",
+        "state": "submitted",
+        "extra_directories": [],
+        "git_metadata": {
+          "head": "ref: refs/heads/a2a/T-258-1-a4",
+          "config": "100644:cb407e1750934a253cff551ed2493eaf1f6f5689edfd6d7ff1fe702a03daf39d",
+          "worktree_config": "100644:97997ba84fd1c44263deb6f412fc3bef4b05e0103d00c5a97a97ca928299aa13",
+          "hooks": {
+            "applypatch-msg.sample": "100755:0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+            "commit-msg.sample": "100755:1f74d5e9292979b573ebd59741d46cb93ff391acdd083d340b94370753d92437",
+            "fsmonitor-watchman.sample": "100755:e0549964e93897b519bd8e333c037e51fff0f88ba13e086a331592bf801fa1d0",
+            "post-update.sample": "100755:81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+            "pre-applypatch.sample": "100755:e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+            "pre-commit.sample": "100755:57185b7b9f05239d7ab52db045f5b89eb31348d7b2177eab214f5eb872e1971b",
+            "pre-merge-commit.sample": "100755:d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+            "pre-push.sample": "100755:ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+            "pre-rebase.sample": "100755:4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+            "pre-receive.sample": "100755:a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+            "prepare-commit-msg.sample": "100755:e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+            "push-to-checkout.sample": "100755:a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+            "sendemail-validate.sample": "100755:44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+            "update.sample": "100755:8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106"
+          }
+        },
+        "delivery": {
+          "commit": "9d6883239d2757e8899d1894999837c1e0b61617",
+          "turn_id": "01a1bdc9-8300-7c63-b37b-eb8cdee8bad3",
+          "launch_id": "499cc4a4-7a98-4dab-9796-8d27037c9128",
+          "cli": "codex-cli 0.167.0",
+          "model": "gpt-6-astra",
+          "effort": "xhigh",
+          "number": 1,
+          "submitted_at": "2026-11-09T01:04:58.208Z"
+        }
+      },
+      "candidate_commit": "9d6883239d2757e8899d1894999837c1e0b61617",
+      "verification": {
+        "verification_id": "617b4f51-4177-4dc0-809d-78d43c50d6b7",
+        "ordinal": 1,
+        "attempt": {
+          "task_id": "a2a+T-258-1",
+          "attempt_id": "7043f6b6-95a1-403d-a487-4587e2c02d62",
+          "session_id": "a5b9c655-b08c-4fda-84e2-9fbbcfca0280",
+          "fence": 4,
+          "spec_rev": 4,
+          "thread_id": "40f0efc7-813c-4b0a-ad2f-5b3cadf7096e",
+          "runtime_mode": "workspace-write",
+          "turn_id": "01a1bdc9-8300-7c63-b37b-eb8cdee8bad3",
+          "runtime_identity": {
+            "launch": "499cc4a4-7a98-4dab-9796-8d27037c9128",
+            "thread": "40f0efc7-813c-4b0a-ad2f-5b3cadf7096e",
+            "shell_pid": 20779,
+            "leader_pid": 20781,
+            "native_session": "01a1bdc8-9151-7123-bb97-7845a74f41ef"
+          },
+          "workspace": "/Users/luckye/Library/Application Support/a2a-orchestrator/worktrees/a2a/T-258-1-a4",
+          "base_commit": "172b2f17566f923b2e0be8f7d21fc0b189b83fa2",
+          "card_snapshot_id": "5d4f7443-a653-4ffe-bd0f-6b4d084e29c6",
+          "reclaimed": false,
+          "owner": "a2a+T-258-1",
+          "state": "submitted",
+          "extra_directories": [],
+          "git_metadata": {
+            "head": "ref: refs/heads/a2a/T-258-1-a4",
+            "config": "100644:cb407e1750934a253cff551ed2493eaf1f6f5689edfd6d7ff1fe702a03daf39d",
+            "worktree_config": "100644:97997ba84fd1c44263deb6f412fc3bef4b05e0103d00c5a97a97ca928299aa13",
+            "hooks": {
+              "applypatch-msg.sample": "100755:0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+              "commit-msg.sample": "100755:1f74d5e9292979b573ebd59741d46cb93ff391acdd083d340b94370753d92437",
+              "fsmonitor-watchman.sample": "100755:e0549964e93897b519bd8e333c037e51fff0f88ba13e086a331592bf801fa1d0",
+              "post-update.sample": "100755:81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+              "pre-applypatch.sample": "100755:e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+              "pre-commit.sample": "100755:57185b7b9f05239d7ab52db045f5b89eb31348d7b2177eab214f5eb872e1971b",
+              "pre-merge-commit.sample": "100755:d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+              "pre-push.sample": "100755:ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+              "pre-rebase.sample": "100755:4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+              "pre-receive.sample": "100755:a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+              "prepare-commit-msg.sample": "100755:e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+              "push-to-checkout.sample": "100755:a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+              "sendemail-validate.sample": "100755:44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+              "update.sample": "100755:8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106"
+            }
+          },
+          "delivery": {
+            "commit": "9d6883239d2757e8899d1894999837c1e0b61617",
+            "turn_id": "01a1bdc9-8300-7c63-b37b-eb8cdee8bad3",
+            "launch_id": "499cc4a4-7a98-4dab-9796-8d27037c9128",
+            "cli": "codex-cli 0.167.0",
+            "model": "gpt-6-astra",
+            "effort": "xhigh",
+            "number": 1,
+            "submitted_at": "2026-11-09T01:04:58.208Z"
+          }
+        },
+        "spec_rev": 4,
+        "G": "f80d5cdbf0e1b62de864300eff7bb4497f8c4c70",
+        "C": "9d6883239d2757e8899d1894999837c1e0b61617",
+        "M": "1b2dc59aaae096e5ae03ab07c0da4a39143803b9",
+        "card_snapshot_id": "5d4f7443-a653-4ffe-bd0f-6b4d084e29c6",
+        "card_version": 4,
+        "commands": [
+          {
+            "argv": [
+              "/opt/homebrew/Cellar/node/26.5.0/bin/node",
+              "--test",
+              "workbench/tests/test_t258_codex_late_start.ts"
+            ],
+            "cwd": "/Users/luckye/Library/Application Support/a2a-orchestrator/worktrees/a2a/T-258-1-a4-verify-1"
+          }
+        ],
+        "results": [
+          {
+            "argv": [
+              "/opt/homebrew/Cellar/node/26.5.0/bin/node",
+              "--test",
+              "workbench/tests/test_t258_codex_late_start.ts"
+            ],
+            "cwd": "/Users/luckye/Library/Application Support/a2a-orchestrator/worktrees/a2a/T-258-1-a4-verify-1",
+            "stdout": "✔ late-start UPS (25.229209ms)\n✔ late-start UPS/old-Stop (9.474958ms)\n✔ late-start old-Stop/UPS (17.279875ms)\n✔ late-start UPS/old-Stop/old-Stop (19.418ms)\n✔ late-start old-Stop/UPS/old-Stop (15.782291ms)\n✔ late-start old-Stop/old-Stop/UPS (11.810667ms)\n✔ late-start UPS/scan (17.58525ms)\n✔ late-start scan/UPS (19.941583ms)\n✔ late-start UPS/scan/old-Stop (16.759541ms)\n✔ late-start UPS/old-Stop/scan (22.621625ms)\n✔ late-start scan/UPS/old-Stop (16.857ms)\n✔ late-start scan/old-Stop/UPS (9.375417ms)\n✔ late-start old-Stop/UPS/scan (13.76125ms)\n✔ late-start old-Stop/scan/UPS (14.83925ms)\n✔ late-start UPS/scan/old-Stop/old-Stop (25.208875ms)\n✔ late-start UPS/old-Stop/scan/old-Stop (10.710125ms)\n✔ late-start UPS/old-Stop/old-Stop/scan (19.156458ms)\n✔ late-start scan/UPS/old-Stop/old-Stop (28.045875ms)\n✔ late-start scan/old-Stop/UPS/old-Stop (18.920833ms)\n✔ late-start scan/old-Stop/old-Stop/UPS (20.584667ms)\n✔ late-start old-Stop/UPS/scan/old-Stop (15.53ms)\n✔ late-start old-Stop/UPS/old-Stop/scan (11.160375ms)\n✔ late-start old-Stop/scan/UPS/old-Stop (11.929875ms)\n✔ late-start old-Stop/scan/old-Stop/UPS (11.276875ms)\n✔ late-start old-Stop/old-Stop/UPS/scan (11.651459ms)\n✔ late-start old-Stop/old-Stop/scan/UPS (11.835041ms)\n✔ late-start UPS/scan/scan (9.336708ms)\n✔ late-start scan/UPS/scan (8.572458ms)\n✔ late-start scan/scan/UPS (10.891042ms)\n✔ late-start UPS/scan/scan/old-Stop (13.7925ms)\n✔ late-start UPS/scan/old-Stop/scan (10.523209ms)\n✔ late-start UPS/old-Stop/scan/scan (10.534667ms)\n✔ late-start scan/UPS/scan/old-Stop (10.181ms)\n✔ late-start scan/UPS/old-Stop/scan (9.471375ms)\n✔ late-start scan/scan/UPS/old-Stop (12.112167ms)\n✔ late-start scan/scan/old-Stop/UPS (9.909625ms)\n✔ late-start scan/old-Stop/UPS/scan (9.813584ms)\n✔ late-start scan/old-Stop/scan/UPS (11.077542ms)\n✔ late-start old-Stop/UPS/scan/scan (17.5665ms)\n✔ late-start old-Stop/scan/UPS/scan (20.79575ms)\n✔ late-start old-Stop/scan/scan/UPS (16.836ms)\n✔ late-start UPS/scan/scan/old-Stop/old-Stop (27.807042ms)\n✔ late-start UPS/scan/old-Stop/scan/old-Stop (16.80875ms)\n✔ late-start UPS/scan/old-Stop/old-Stop/scan (10.390209ms)\n✔ late-start UPS/old-Stop/scan/scan/old-Stop (10.470541ms)\n✔ late-start UPS/old-Stop/scan/old-Stop/scan (13.454458ms)\n✔ late-start UPS/old-Stop/old-Stop/scan/scan (12.448083ms)\n✔ late-start scan/UPS/scan/old-Stop/old-Stop (11.782917ms)\n✔ late-start scan/UPS/old-Stop/scan/old-Stop (11.466958ms)\n✔ late-start scan/UPS/old-Stop/old-Stop/scan (10.0135ms)\n✔ late-start scan/scan/UPS/old-Stop/old-Stop (16.599916ms)\n✔ late-start scan/scan/old-Stop/UPS/old-Stop (15.407208ms)\n✔ late-start scan/scan/old-Stop/old-Stop/UPS (10.937333ms)\n✔ late-start scan/old-Stop/UPS/scan/old-Stop (8.780208ms)\n✔ late-start scan/old-Stop/UPS/old-Stop/scan (16.443834ms)\n✔ late-start scan/old-Stop/scan/UPS/old-Stop (19.138875ms)\n✔ late-start scan/old-Stop/scan/old-Stop/UPS (11.414041ms)\n✔ late-start scan/old-Stop/old-Stop/UPS/scan (10.441958ms)\n✔ late-start scan/old-Stop/old-Stop/scan/UPS (12.762ms)\n✔ late-start old-Stop/UPS/scan/scan/old-Stop (12.522375ms)\n✔ late-start old-Stop/UPS/scan/old-Stop/scan (12.003834ms)\n✔ late-start old-Stop/UPS/old-Stop/scan/scan (15.629041ms)\n✔ late-start old-Stop/scan/UPS/scan/old-Stop (13.57525ms)\n✔ late-start old-Stop/scan/UPS/old-Stop/scan (10.095292ms)\n✔ late-start old-Stop/scan/scan/UPS/old-Stop (20.192ms)\n✔ late-start old-Stop/scan/scan/old-Stop/UPS (11.467708ms)\n✔ late-start old-Stop/scan/old-Stop/UPS/scan (9.908125ms)\n✔ late-start old-Stop/scan/old-Stop/scan/UPS (10.441916ms)\n✔ late-start old-Stop/old-Stop/UPS/scan/scan (14.018416ms)\n✔ late-start old-Stop/old-Stop/scan/UPS/scan (134.918208ms)\n✔ late-start old-Stop/old-Stop/scan/scan/UPS (14.949417ms)\n✔ foreign-session (22.861208ms)\n✔ child (11.49125ms)\n✔ wrong-file (17.864ms)\n✔ wrong-cwd (16.870708ms)\n✔ wrong-turn (18.306458ms)\n✔ no-turn (11.950542ms)\n✔ no-native (12.929834ms)\n✔ auxiliary (11.44325ms)\n✔ wrong-prompt (15.096083ms)\n✔ stale-attempt (12.473541ms)\n✔ reclaimed (12.349542ms)\n✔ wrong-fence (23.806875ms)\n✔ wrong-session (16.4455ms)\n✔ wrong-spec (10.16875ms)\n✔ other-failure (13.935709ms)\n✔ failure-after-timeout (15.016ms)\n✔ replaced-during-read (17.594833ms)\n✔ trace-failed-during-read (18.398792ms)\n✔ bound-native-mismatch (8.526917ms)\n✔ bound-launch-mismatch (8.31625ms)\n✔ bound-shell-mismatch (8.325542ms)\n✔ interrupted (7.969417ms)\n✔ untrusted-hook (8.884875ms)\n✔ wrong-submission (8.616709ms)\n✔ live-leader-mismatch (9.730583ms)\n✔ live-shell-mismatch (9.018416ms)\n✔ live-native-mismatch (8.965708ms)\n✔ live-ended (9.569167ms)\n✔ live-query-error (96.64975ms)\n✔ recovery-event-error (7.900459ms)\n✔ identity-only (7.217792ms)\n✔ leader-first-observed-late (7.699333ms)\n✔ in-flight duplicate Stop (8.910333ms)\n✔ reviewer late-start UPS/scan (10.233875ms)\n✔ reviewer late-start scan/UPS (10.753792ms)\n✔ reviewer refuses replaced (11.408541ms)\n✔ reviewer refuses cancelled (8.522709ms)\n✔ reviewer refuses worker-replaced (7.841042ms)\n✔ reviewer refuses session (7.531958ms)\n✔ reviewer refuses thread (7.49275ms)\n✔ reviewer refuses workspace (7.80075ms)\n✔ reviewer refuses verification (7.479708ms)\n✔ reviewer refuses candidate (7.850333ms)\n✔ reviewer refuses card (7.338667ms)\n✔ reviewer refuses runtime (7.749083ms)\nSUMMARY=/Users/luckye/Library/Application Support/a2a-orchestrator/worktrees/a2a/T-258-1-a4-verify-1/evidence/2026-11-08-batch34/T-258/worker/module-1794186806277.json\n✔ reviewer refuses changed-during-read (7.74025ms)\nℹ tests 117\nℹ suites 0\nℹ pass 117\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2096.709\n",
+            "stderr": "",
+            "exit": 0,
+            "returncode": 0
+          }
+        ],
+        "workspace": "/Users/luckye/Library/Application Support/a2a-orchestrator/worktrees/a2a/T-258-1-a4-verify-1",
+        "state": "passed",
+        "command_intent": {
+          "argv": [
+            "/opt/homebrew/Cellar/node/26.5.0/bin/node",
+            "--test",
+            "workbench/tests/test_t258_codex_late_start.ts"
+          ],
+          "cwd": "/Users/luckye/Library/Application Support/a2a-orchestrator/worktrees/a2a/T-258-1-a4-verify-1"
+        },
+        "quality": {
+          "snapshot": {
+            "source_commit": "6bdc629da2c930ce201632a49bf5476b6b7ed7dc",
+            "path": ".a2a/quality.json",
+            "raw": null,
+            "rule_checks": []
+          },
+          "red": [],
+          "rules": []
+        },
+        "out_of_card": [],
+        "result": {
+          "argv": [
+            "/opt/homebrew/Cellar/node/26.5.0/bin/node",
+            "--test",
+            "workbench/tests/test_t258_codex_late_start.ts"
+          ],
+          "cwd": "/Users/luckye/Library/Application Support/a2a-orchestrator/worktrees/a2a/T-258-1-a4-verify-1",
+          "stdout": "✔ late-start UPS (25.229209ms)\n✔ late-start UPS/old-Stop (9.474958ms)\n✔ late-start old-Stop/UPS (17.279875ms)\n✔ late-start UPS/old-Stop/old-Stop (19.418ms)\n✔ late-start old-Stop/UPS/old-Stop (15.782291ms)\n✔ late-start old-Stop/old-Stop/UPS (11.810667ms)\n✔ late-start UPS/scan (17.58525ms)\n✔ late-start scan/UPS (19.941583ms)\n✔ late-start UPS/scan/old-Stop (16.759541ms)\n✔ late-start UPS/old-Stop/scan (22.621625ms)\n✔ late-start scan/UPS/old-Stop (16.857ms)\n✔ late-start scan/old-Stop/UPS (9.375417ms)\n✔ late-start old-Stop/UPS/scan (13.76125ms)\n✔ late-start old-Stop/scan/UPS (14.83925ms)\n✔ late-start UPS/scan/old-Stop/old-Stop (25.208875ms)\n✔ late-start UPS/old-Stop/scan/old-Stop (10.710125ms)\n✔ late-start UPS/old-Stop/old-Stop/scan (19.156458ms)\n✔ late-start scan/UPS/old-Stop/old-Stop (28.045875ms)\n✔ late-start scan/old-Stop/UPS/old-Stop (18.920833ms)\n✔ late-start scan/old-Stop/old-Stop/UPS (20.584667ms)\n✔ late-start old-Stop/UPS/scan/old-Stop (15.53ms)\n✔ late-start old-Stop/UPS/old-Stop/scan (11.160375ms)\n✔ late-start old-Stop/scan/UPS/old-Stop (11.929875ms)\n✔ late-start old-Stop/scan/old-Stop/UPS (11.276875ms)\n✔ late-start old-Stop/old-Stop/UPS/scan (11.651459ms)\n✔ late-start old-Stop/old-Stop/scan/UPS (11.835041ms)\n✔ late-start UPS/scan/scan (9.336708ms)\n✔ late-start scan/UPS/scan (8.572458ms)\n✔ late-start scan/scan/UPS (10.891042ms)\n✔ late-start UPS/scan/scan/old-Stop (13.7925ms)\n✔ late-start UPS/scan/old-Stop/scan (10.523209ms)\n✔ late-start UPS/old-Stop/scan/scan (10.534667ms)\n✔ late-start scan/UPS/scan/old-Stop (10.181ms)\n✔ late-start scan/UPS/old-Stop/scan (9.471375ms)\n✔ late-start scan/scan/UPS/old-Stop (12.112167ms)\n✔ late-start scan/scan/old-Stop/UPS (9.909625ms)\n✔ late-start scan/old-Stop/UPS/scan (9.813584ms)\n✔ late-start scan/old-Stop/scan/UPS (11.077542ms)\n✔ late-start old-Stop/UPS/scan/scan (17.5665ms)\n✔ late-start old-Stop/scan/UPS/scan (20.79575ms)\n✔ late-start old-Stop/scan/scan/UPS (16.836ms)\n✔ late-start UPS/scan/scan/old-Stop/old-Stop (27.807042ms)\n✔ late-start UPS/scan/old-Stop/scan/old-Stop (16.80875ms)\n✔ late-start UPS/scan/old-Stop/old-Stop/scan (10.390209ms)\n✔ late-start UPS/old-Stop/scan/scan/old-Stop (10.470541ms)\n✔ late-start UPS/old-Stop/scan/old-Stop/scan (13.454458ms)\n✔ late-start UPS/old-Stop/old-Stop/scan/scan (12.448083ms)\n✔ late-start scan/UPS/scan/old-Stop/old-Stop (11.782917ms)\n✔ late-start scan/UPS/old-Stop/scan/old-Stop (11.466958ms)\n✔ late-start scan/UPS/old-Stop/old-Stop/scan (10.0135ms)\n✔ late-start scan/scan/UPS/old-Stop/old-Stop (16.599916ms)\n✔ late-start scan/scan/old-Stop/UPS/old-Stop (15.407208ms)\n✔ late-start scan/scan/old-Stop/old-Stop/UPS (10.937333ms)\n✔ late-start scan/old-Stop/UPS/scan/old-Stop (8.780208ms)\n✔ late-start scan/old-Stop/UPS/old-Stop/scan (16.443834ms)\n✔ late-start scan/old-Stop/scan/UPS/old-Stop (19.138875ms)\n✔ late-start scan/old-Stop/scan/old-Stop/UPS (11.414041ms)\n✔ late-start scan/old-Stop/old-Stop/UPS/scan (10.441958ms)\n✔ late-start scan/old-Stop/old-Stop/scan/UPS (12.762ms)\n✔ late-start old-Stop/UPS/scan/scan/old-Stop (12.522375ms)\n✔ late-start old-Stop/UPS/scan/old-Stop/scan (12.003834ms)\n✔ late-start old-Stop/UPS/old-Stop/scan/scan (15.629041ms)\n✔ late-start old-Stop/scan/UPS/scan/old-Stop (13.57525ms)\n✔ late-start old-Stop/scan/UPS/old-Stop/scan (10.095292ms)\n✔ late-start old-Stop/scan/scan/UPS/old-Stop (20.192ms)\n✔ late-start old-Stop/scan/scan/old-Stop/UPS (11.467708ms)\n✔ late-start old-Stop/scan/old-Stop/UPS/scan (9.908125ms)\n✔ late-start old-Stop/scan/old-Stop/scan/UPS (10.441916ms)\n✔ late-start old-Stop/old-Stop/UPS/scan/scan (14.018416ms)\n✔ late-start old-Stop/old-Stop/scan/UPS/scan (134.918208ms)\n✔ late-start old-Stop/old-Stop/scan/scan/UPS (14.949417ms)\n✔ foreign-session (22.861208ms)\n✔ child (11.49125ms)\n✔ wrong-file (17.864ms)\n✔ wrong-cwd (16.870708ms)\n✔ wrong-turn (18.306458ms)\n✔ no-turn (11.950542ms)\n✔ no-native (12.929834ms)\n✔ auxiliary (11.44325ms)\n✔ wrong-prompt (15.096083ms)\n✔ stale-attempt (12.473541ms)\n✔ reclaimed (12.349542ms)\n✔ wrong-fence (23.806875ms)\n✔ wrong-session (16.4455ms)\n✔ wrong-spec (10.16875ms)\n✔ other-failure (13.935709ms)\n✔ failure-after-timeout (15.016ms)\n✔ replaced-during-read (17.594833ms)\n✔ trace-failed-during-read (18.398792ms)\n✔ bound-native-mismatch (8.526917ms)\n✔ bound-launch-mismatch (8.31625ms)\n✔ bound-shell-mismatch (8.325542ms)\n✔ interrupted (7.969417ms)\n✔ untrusted-hook (8.884875ms)\n✔ wrong-submission (8.616709ms)\n✔ live-leader-mismatch (9.730583ms)\n✔ live-shell-mismatch (9.018416ms)\n✔ live-native-mismatch (8.965708ms)\n✔ live-ended (9.569167ms)\n✔ live-query-error (96.64975ms)\n✔ recovery-event-error (7.900459ms)\n✔ identity-only (7.217792ms)\n✔ leader-first-observed-late (7.699333ms)\n✔ in-flight duplicate Stop (8.910333ms)\n✔ reviewer late-start UPS/scan (10.233875ms)\n✔ reviewer late-start scan/UPS (10.753792ms)\n✔ reviewer refuses replaced (11.408541ms)\n✔ reviewer refuses cancelled (8.522709ms)\n✔ reviewer refuses worker-replaced (7.841042ms)\n✔ reviewer refuses session (7.531958ms)\n✔ reviewer refuses thread (7.49275ms)\n✔ reviewer refuses workspace (7.80075ms)\n✔ reviewer refuses verification (7.479708ms)\n✔ reviewer refuses candidate (7.850333ms)\n✔ reviewer refuses card (7.338667ms)\n✔ reviewer refuses runtime (7.749083ms)\nSUMMARY=/Users/luckye/Library/Application Support/a2a-orchestrator/worktrees/a2a/T-258-1-a4-verify-1/evidence/2026-11-08-batch34/T-258/worker/module-1794186806277.json\n✔ reviewer refuses changed-during-read (7.74025ms)\nℹ tests 117\nℹ suites 0\nℹ pass 117\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2096.709\n",
+          "stderr": "",
+          "exit": 0,
+          "returncode": 0
+        },
+        "ended": "2026-11-09T01:13:29.280Z",
+        "retained_ref": "refs/a2a/verifications/a2a+T-258-1/a4/v1",
+        "cleanup": "preserved"
+      },
+      "integration_intent": null,
+      "quality": {
+        "source_commit": "6bdc629da2c930ce201632a49bf5476b6b7ed7dc",
+        "path": ".a2a/quality.json",
+        "raw": null,
+        "rule_checks": []
+      },
+      "repair": {
+        "id": "b4a5ce47-0612-4047-9c81-fbbc2803dddb",
+        "candidate_commit": "9d6883239d2757e8899d1894999837c1e0b61617",
+        "verification_id": "617b4f51-4177-4dc0-809d-78d43c50d6b7",
+        "check": "independent_review",
+        "count": 1,
+        "stopped": false,
+        "failure": {
+          "verdict": "需修复",
+          "findings": [
+            {
+              "location": {
+                "path": "workbench/tests/test_t258_codex_late_start.ts",
+                "line": 151
+              },
+              "failure_scenario": "[P2，完成条件覆盖缺口] 完成条件没有覆盖已绑定 runtime_identity.leader_pid 与 pane/live leader 不同的反例。只把 panes.ts:1927 的 (bound.leader_pid === null || bound.leader_pid === pane.leader) 替换为 true，原 117 案仍 117/117、exit 0；冻结 T-257 模块也 104/104、exit 0。定向探针令 worker 的 current_attempt.runtime_identity.leader_pid 或 reviewer 的 review.runtime_identity.leader_pid 为 4099，pane/live leader 保持 4101：原候选两案均拒绝 identity_conflict；同一变异两案都错误清除 failed、进入 busy，缺少拒绝的断言失败。因此该变异不是等价变异，现有完成条件会接受明显违反进程身份契约的实现。当前候选生产守卫本身正确，本项不是声称其已存在该漏洞。",
+              "suggestion": "由主控先处理本卡“仅逐字节恢复”的范围限制，允许对新增 T-258 测试做最小补充；给 worker 与 reviewer 增加非空已绑定 leader PID 失配反例，断言拒绝、启动失败及原 active 保留、不重发输入。保留 leader_pid=null 的合法晚观察正例。用相同删守卫变异证明新增检查会在业务断言上失败，候选通过；不需要改生产逻辑或冻结的 oracle_paths/acceptance/REVIEW.md。"
+            }
+          ],
+          "review_requirements": {
+            "completion_conditions_sufficiency": true,
+            "mutation_checks": {
+              "min": 2,
+              "max": 5,
+              "workspace": "/Users/luckye/Library/Application Support/a2a-orchestrator/review-copies/86165bed-b079-406f-a205-ae4e7144abbf",
+              "report_section": "完成条件与变异检查"
+            }
+          },
+          "report": {
+            "结论与范围": "STATUS: FAIL（完成条件强度）；verdict：需修复。SUMMARY: 1 项 P2 验收覆盖缺口，0 项已复现的当前候选生产缺陷。TARGET: C=9d6883239d2757e8899d1894999837c1e0b61617，base=172b2f17566f923b2e0be8f7d21fc0b189b83fa2，verification=617b4f51-4177-4dc0-809d-78d43c50d6b7，M=1b2dc59aaae096e5ae03ab07c0da4a39143803b9。RELEASE: NO_GO，先补齐已证实的进程身份反例覆盖。审查只在门禁一次性副本中变异，未修改候选/worker worktree、审查目录、Git 元数据或正式后台，未提交、集成、写请求文件或启动真实 CLI。",
+            "来源与路径核对": "已读 AGENTS.md、REVIEW.md、T-258 ticket、MAP/CONTEXT/intent，以及 49c7b9a9435f68aec38a862125b8f00220b9b3af 中 RESULTS-FINAL.md / SELF-CHECK-FINAL.md。通过主仓库 git show 只读逐字节比较：三个恢复文件均同时等于当前 C、指定来源 49c7b9a... 和历史已测 4c93144df22d486a2d9bf3e948b3e7084723ae6e。一次性副本内 65 个 workbench/src 与包配置文件均与 C 一致，C 到 M 的产品输入无差异。base 到 C 仅改变任务卡允许的三文件及 worker/a4 新证据；冻结 acceptance、REVIEW.md、.project-map 和两份 T-257 oracle 文件的 git diff exit 0。卡外改动：无。源码恢复与两个测试对应目标；a4 来源索引、逐案摘要、小运行器与中文报告是恢复交付证据，未见越界的新实现或旧证据重写。",
+            "独立契约与行为审查": "STATUS: FAIL（仅指验收不足）。预期来自冻结 T-258 Acceptance 和任务卡核心契约，新增测试不是 oracle。已沿 drain 的真实 120 秒期限、daemon 的 launch 身份检查、signal 的 envelope/原始派发认领、confirmLateCodexStart、Stop 转交链检查。可信原始 UPS 才能恢复唯一 native_session_unbound；scan 不清错；当前 attempt/fence/spec、review/worker/candidate/verification、独立 session/thread/launch 和进程身份应保持一致；异步观察后须复核；不可信 hook、其他失败、中断继续拒绝；输入与交付不能重复。baseline 117/117、exit 0。额外 worker/reviewer 已绑定 leader 失配探针对原候选 2/2 PASS，验证现有生产守卫确实拒绝；但现有完成条件漏检删除它的错误实现，见变异项 M5。编排、异步、身份、文件及副作用适用；检索/记忆和供应商模型理解 N/A。",
+            "完成条件与变异检查": "全部从 /Users/luckye/Library/Application Support/a2a-orchestrator/review-copies/86165bed-b079-406f-a205-ae4e7144abbf 执行；先跑原候选，再逐个只改副本中的 workbench/src/panes.ts，每次 finally 恢复并核对原字节。实际批量执行命令：python3 review-artifacts/run_mutations.py。该脚本及每项 .patch、原始 .log、逐案 .json、*-result.json 已保留。五项均运行同一完成条件 /opt/homebrew/Cellar/node/26.5.0/bin/node --test workbench/tests/test_t258_codex_late_start.ts，环境 T258_SUMMARY 指向各自的新摘要文件，未改测试断言。\n1. M1 m1_no_recovery：把 await this.confirmLateCodexStart(pane, value); 改为 void 0;。命令：T258_SUMMARY=\"$PWD/review-artifacts/m1_no_recovery.json\" /opt/homebrew/Cellar/node/26.5.0/bin/node --test workbench/tests/test_t258_codex_late_start.ts。结果 exit 1，31 PASS/86 FAIL；正例在 verified late UPS recovers only the startup absence 断言失败，确实检出不恢复。\n2. M2 m2_no_recheck：删除 processInfo await 后的第二次 assertCurrent()。命令：T258_SUMMARY=\"$PWD/review-artifacts/m2_no_recheck.json\" /opt/homebrew/Cellar/node/26.5.0/bin/node --test workbench/tests/test_t258_codex_late_start.ts。结果 exit 1，114 PASS/3 FAIL；replaced-during-read、trace-failed-during-read、reviewer refuses changed-during-read 检出越过异步撤销/失败。\n3. M3 m3_wrong_candidate：删除 task.candidate_commit === review.candidate_commit 条件。命令：T258_SUMMARY=\"$PWD/review-artifacts/m3_wrong_candidate.json\" /opt/homebrew/Cellar/node/26.5.0/bin/node --test workbench/tests/test_t258_codex_late_start.ts。结果 exit 1，116 PASS/1 FAIL；reviewer refuses candidate 报 Missing expected rejection。\n4. M4 m4_ignore_trust：将恢复检查中的 currentTurnTrust(...) === \"verified\" 替换为 true。命令：T258_SUMMARY=\"$PWD/review-artifacts/m4_ignore_trust.json\" /opt/homebrew/Cellar/node/26.5.0/bin/node --test workbench/tests/test_t258_codex_late_start.ts。结果 exit 1，116 PASS/1 FAIL；untrusted-hook 在 missing or mismatched proof cannot recover 断言失败。\n5. M5 m5_replace_bound_leader：将 (bound.leader_pid === null || bound.leader_pid === pane.leader) 替换为 true。命令：T258_SUMMARY=\"$PWD/review-artifacts/m5_replace_bound_leader.json\" /opt/homebrew/Cellar/node/26.5.0/bin/node --test workbench/tests/test_t258_codex_late_start.ts。结果 exit 0，117/117 PASS，错误实现存活。再运行 /opt/homebrew/Cellar/node/26.5.0/bin/node workbench/tests/test_t257_codex_stop_continuation.ts \"$PWD\" \"$PWD/review-artifacts/t257-m5.json\"，冻结 oracle 模块仍 104/104、exit 0。\nM5 非等价性确认：在 review-artifacts/bound-leader-probe.ts 增加诊断场景，固定已绑定 leader=4099、pane/live leader=4101，分别测 worker 与 reviewer。命令为 T258_SOURCE_ROOT=\"$PWD\" T258_SUMMARY=\"$PWD/review-artifacts/sentinel-candidate.json\" /opt/homebrew/Cellar/node/26.5.0/bin/node --test '--test-name-pattern=review sentinel bound-leader mismatch' \"$PWD/review-artifacts/bound-leader-probe.ts\"；候选 exit 0、2/2 PASS。同一 M5 再执行相同命令，仅摘要改 sentinel-m5.json，exit 1、两案 FAIL，错误实现 failed=null/state=busy，报 Missing expected rejection: bound leader mismatch must refuse recovery。诊断探针没有替换或修改候选测试及冻结验收。结论：4/5 变异被既有条件拒绝，M5 没有；缺已绑定非空 leader 失配的 worker/reviewer 反例，完成条件不足。",
+            "真实入口与版本边界": "已只读核对主控 controller/RESULTS-NEWBASE.md、e2e-parent-newbase-01-summary.json、e2e-candidate-newbase-01-summary.json 及两份原始 JSON；摘要全部共享字段与逐项 details 一致。父版 source_head=172b2f...，生产期限自然经过 120.008 秒后晚启动，真实 task_complete 后仍保留失败，defect_reproduced=true，8 项业务断言失败；候选 source_head=9d688323...，期限 120.003 秒，晚启动恢复事件在原期限之后，8 项业务检查通过：工作中 worker_working、submit/issue 各一次、错误 session 拒绝一次、请求不重复执行、回执 Stop 复用结果、完成后 idle、完成 attempt 可回收。主控报告退出分别 1/0，原报告状态 FAIL/PASS，无 preconditions_unmet、diagnostic_errors 或 cleanup_errors，自有资源已清理且目录当前不存在。这些是本轮冻结候选的真实 worker 入口证据，未复用旧八项 PASS。reviewer 的真实 review_submit/reclaimReview 未由该 worker E2E 覆盖；这里仅有模块与定向身份探针证据。审查未启动额外真实 CLI。",
+            "结构审查": "design-integrity-review STATUS: PASS，未确认本候选范围内结构缺陷。失败产生与恢复均归 Panes 所有；signal 是真实调用者，原始 UPS 和进程证据决定恢复；先持久记录恢复，再清错；无输入重发、期限延长、新平行 API、依赖或兼容双路径。Deep modules：新增私有检查集中恢复前提，没有浅转发层；Ubiquitous language 保持 attempt、原生会话、派发记录；本次是既有实现恢复，无新增跨层 Tracer bullet。E2E 异常明确区分 FAIL/INCOMPLETE，诊断与清理由夹具拥有。运行了 design_integrity.py --cwd . --base 172b2f... --format json，但副本无 Git，返回 root=null，不能把空 findings 当作有效扫描证明；结论来自固定 diff 与真实调用链的人工检查。",
+            "回归、边界与清理": "原候选额外执行 /opt/homebrew/Cellar/node/26.5.0/bin/node workbench/tests/test_t257_codex_stop_continuation.ts \"$PWD\" \"$PWD/review-artifacts/t257-candidate.json\"：104/104 PASS、exit 0；执行 /opt/homebrew/Cellar/node/26.5.0/bin/node workbench/tests/test_t251_hook_cwd.ts \"$PWD\" \"$PWD/review-artifacts/native-origin-candidate.json\"：13/13 PASS、exit 0。没有运行无关全套。所有本次 SQLite/rollout 临时夹具先记录目录、文件数、字节数及清理状态再删除；目前无 t258-module-* 或 t257-module-* 遗留。变异 patch、命令、诊断测试及原始失败输出保留在一次性副本 review-artifacts/，不进集成；最终三个恢复文件及整个产品输入再次逐字节等于 C。project-map status 在无 Git 副本中 exit 1，6 个 Verified 字段因提交号不能按日期校验，属于副本环境限制，不能据此宣称地图 PASS；worker 已报告的 README/地图同步仍归主控，README:1476-1477 保留旧启动恢复限制描述，集成时需同步。",
+            "完成报告": "Works：当前候选 117 案、两案独立 leader 失配探针通过；已核对本轮真实 worker 入口红绿。No regression：T-257 104 案及 native-origin 13 案通过，冻结验收未改。Risk / undo：验收条件漏检删除已绑定 leader 守卫的错误实现，结论需修复；最小后续是明确允许补充新增测试并对同一变异复验，不需要改生产守卫。副本中的所有生产变异已还原，未影响原候选，无需产品回滚。整票不能据现有机械绿态判 PASS。"
+          },
+          "turn_id": "01a1bdde-4e21-7bd1-9a6a-2f483567ab36",
+          "received_at": "2026-11-09T01:19:15.554Z"
+        }
+      },
+      "review": {
+        "review_id": "86165bed-b079-406f-a205-ae4e7144abbf",
+        "ordinal": 1,
+        "task_id": "a2a+T-258-1",
+        "attempt": {
+          "task_id": "a2a+T-258-1",
+          "attempt_id": "7043f6b6-95a1-403d-a487-4587e2c02d62",
+          "session_id": "a5b9c655-b08c-4fda-84e2-9fbbcfca0280",
+          "fence": 4,
+          "spec_rev": 4,
+          "thread_id": "40f0efc7-813c-4b0a-ad2f-5b3cadf7096e",
+          "runtime_mode": "workspace-write",
+          "turn_id": "01a1bdc9-8300-7c63-b37b-eb8cdee8bad3",
+          "runtime_identity": {
+            "launch": "499cc4a4-7a98-4dab-9796-8d27037c9128",
+            "thread": "40f0efc7-813c-4b0a-ad2f-5b3cadf7096e",
+            "shell_pid": 20779,
+            "leader_pid": 20781,
+            "native_session": "01a1bdc8-9151-7123-bb97-7845a74f41ef"
+          },
+          "workspace": "/Users/luckye/Library/Application Support/a2a-orchestrator/worktrees/a2a/T-258-1-a4",
+          "base_commit": "172b2f17566f923b2e0be8f7d21fc0b189b83fa2",
+          "card_snapshot_id": "5d4f7443-a653-4ffe-bd0f-6b4d084e29c6",
+          "reclaimed": false,
+          "owner": "a2a+T-258-1",
+          "state": "submitted",
+          "extra_directories": [],
+          "git_metadata": {
+            "head": "ref: refs/heads/a2a/T-258-1-a4",
+            "config": "100644:cb407e1750934a253cff551ed2493eaf1f6f5689edfd6d7ff1fe702a03daf39d",
+            "worktree_config": "100644:97997ba84fd1c44263deb6f412fc3bef4b05e0103d00c5a97a97ca928299aa13",
+            "hooks": {
+              "applypatch-msg.sample": "100755:0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+              "commit-msg.sample": "100755:1f74d5e9292979b573ebd59741d46cb93ff391acdd083d340b94370753d92437",
+              "fsmonitor-watchman.sample": "100755:e0549964e93897b519bd8e333c037e51fff0f88ba13e086a331592bf801fa1d0",
+              "post-update.sample": "100755:81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+              "pre-applypatch.sample": "100755:e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+              "pre-commit.sample": "100755:57185b7b9f05239d7ab52db045f5b89eb31348d7b2177eab214f5eb872e1971b",
+              "pre-merge-commit.sample": "100755:d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+              "pre-push.sample": "100755:ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+              "pre-rebase.sample": "100755:4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+              "pre-receive.sample": "100755:a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+              "prepare-commit-msg.sample": "100755:e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+              "push-to-checkout.sample": "100755:a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+              "sendemail-validate.sample": "100755:44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+              "update.sample": "100755:8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106"
+            }
+          },
+          "delivery": {
+            "commit": "9d6883239d2757e8899d1894999837c1e0b61617",
+            "turn_id": "01a1bdc9-8300-7c63-b37b-eb8cdee8bad3",
+            "launch_id": "499cc4a4-7a98-4dab-9796-8d27037c9128",
+            "cli": "codex-cli 0.167.0",
+            "model": "gpt-6-astra",
+            "effort": "xhigh",
+            "number": 1,
+            "submitted_at": "2026-11-09T01:04:58.208Z"
+          }
+        },
+        "candidate_commit": "9d6883239d2757e8899d1894999837c1e0b61617",
+        "spec_rev": 4,
+        "card_snapshot_id": "5d4f7443-a653-4ffe-bd0f-6b4d084e29c6",
+        "verification_id": "617b4f51-4177-4dc0-809d-78d43c50d6b7",
+        "thread_id": "eaa8bb47-fc7d-4e65-834c-b8fc2f55b98f",
+        "session_id": "9ffab33f-faa3-4f91-a746-7ea8c50d87d3",
+        "workspace": "/Users/luckye/Library/Application Support/a2a-orchestrator/worktrees/a2a/T-258-1-a4-review-1",
+        "candidate_workspace": "/Users/luckye/Library/Application Support/a2a-orchestrator/review-copies/86165bed-b079-406f-a205-ae4e7144abbf",
+        "shared_refs": "refs/a2a/attempts/a2a+T-138/a1=288010578817122d1277e6c7b7300b0a75e2dd8f\nrefs/a2a/attempts/a2a+T-249-1/a1=ed080306faea900d7c5b26f732b2f05e0c68059a\nrefs/a2a/attempts/a2a+T-249-1/a2=0c3da7adedf5a2c0a61af32cf3d1bb2bb39b6083\nrefs/a2a/attempts/a2a+T-249-1/a3=9f96a9121ba6ed8d77a514a0a78c9341ceaacb86\nrefs/a2a/attempts/a2a+T-249-1/a4=1243bc15f979976967cfd2d5cdd3a2acce6df635\nrefs/a2a/attempts/a2a+T-249-2/a1=2be3972665b8b7631b187842b24b166228bcffd4\nrefs/a2a/attempts/a2a+T-257-1/a1=e9e9f2db8ce6f2c50b453a868c8bcaa026e9fa8b\nrefs/a2a/attempts/a2a+T-257-1/a2=5484315a5e318bce557dcc32e429f5d251453e84\nrefs/a2a/attempts/a2a+T-257-1/a3=045e815ff390a0e2e50b7788966e2a5bf655fbdb\nrefs/a2a/attempts/a2a+T-258-1/a1=7df553913fb2e8f2b9f0f096aa9c9b59d63f8135\nrefs/a2a/attempts/a2a+T-258-1/a2=49c7b9a9435f68aec38a862125b8f00220b9b3af\nrefs/a2a/attempts/a2a+T-258-1/a3=fa8d554c87210c15a7944542b2e9cfff3362ee8d\nrefs/a2a/attempts/a2a+T-259-1/a1=4593099691924542d29f508185e16d48d97beb42\nrefs/a2a/verifications/a2a+T-138/a1/v1=288010578817122d1277e6c7b7300b0a75e2dd8f\nrefs/a2a/verifications/a2a+T-249-1/a2/v1=0c3da7adedf5a2c0a61af32cf3d1bb2bb39b6083\nrefs/a2a/verifications/a2a+T-249-1/a4/v1=7442bcf6ae34889a448688fa819372293a15f1ec\nrefs/a2a/verifications/a2a+T-249-1/a4/v2=c7c92f417dd276abfd247b84f179997604f4c341\nrefs/a2a/verifications/a2a+T-249-1/a5/v1=8e83a42ded7b30280ea6c72e9eb94f126bb817a9\nrefs/a2a/verifications/a2a+T-257-1/a2/v1=0709fa140e75b77186e35426cc6867200ce63941\nrefs/a2a/verifications/a2a+T-257-1/a3/v1=bf4b855619283711aff0a2f9ff2047e689e21fcb\nrefs/a2a/verifications/a2a+T-258-1/a2/v1=92c2b74a172209e44d621acd6aee63c1830649f1\nrefs/a2a/verifications/a2a+T-258-1/a4/v1=1b2dc59aaae096e5ae03ab07c0da4a39143803b9\nrefs/codex/turn-diffs/captures/1791448214612/dd7e3451-95b5-4287-bc1a-a0035af6d0cc/base=5509a9ce1863f764581d6ec938d695f54ccc7cff\nrefs/codex/turn-diffs/checkpoints/680479a337eb38eb9f460ac4b65d6215/42314125fd8f0765d07b65011743977c/1791462232392/7186c0e4-76de-4691-8b7a-c87d7155b191=9a21ea62f8907172855c653c8afb7295cacf7ff6\nrefs/codex/turn-diffs/checkpoints/d7df903b84511b9f3c2037a011f035f5/e716d1054eda21da81b1cd48be1060da/1791454088864/cfa63362-f71d-4b9b-92ee-a500cd434b89=75438bba5887d495425ce4c36dee901da5f1472d\nrefs/heads/a2a/T-138-a1=288010578817122d1277e6c7b7300b0a75e2dd8f\nrefs/heads/a2a/T-249-1-a1=ed080306faea900d7c5b26f732b2f05e0c68059a\nrefs/heads/a2a/T-249-1-a2=0c3da7adedf5a2c0a61af32cf3d1bb2bb39b6083\nrefs/heads/a2a/T-249-1-a3=9f96a9121ba6ed8d77a514a0a78c9341ceaacb86\nrefs/heads/a2a/T-249-1-a4=1243bc15f979976967cfd2d5cdd3a2acce6df635\nrefs/heads/a2a/T-249-1-a5=18c108fcaed1c4ecf51831f2272578a3b09427be\nrefs/heads/a2a/T-249-2-a1=2be3972665b8b7631b187842b24b166228bcffd4\nrefs/heads/a2a/T-249-2-a2=793a043ee67b8cc6e17abe0d3d319f0b1c36282b\nrefs/heads/a2a/T-257-1-a1=e9e9f2db8ce6f2c50b453a868c8bcaa026e9fa8b\nrefs/heads/a2a/T-257-1-a2=5484315a5e318bce557dcc32e429f5d251453e84\nrefs/heads/a2a/T-258-1-a1=7df553913fb2e8f2b9f0f096aa9c9b59d63f8135\nrefs/heads/a2a/T-258-1-a2=49c7b9a9435f68aec38a862125b8f00220b9b3af\nrefs/heads/a2a/T-258-1-a3=fa8d554c87210c15a7944542b2e9cfff3362ee8d\nrefs/heads/a2a/T-258-1-a4=9d6883239d2757e8899d1894999837c1e0b61617\nrefs/heads/a2a/T-259-1-a1=4593099691924542d29f508185e16d48d97beb42\nrefs/heads/claude/dreamy-ptolemy-d0f2f0=1bb19fa21d1dbddf15589f39f9f7a5e87fd1331b\nrefs/heads/codex/t259-preparing-reclaim=2083f72e4f43d6bc84be2ef57b5fef49f65e1bcb\nrefs/heads/enchanted/git-panels=3026ffc38bb6c0d90a0f5f2adc3e9bca5d8a72ba\nrefs/heads/exec/t138=13ea4014fa3109339b3b766c576b1eb38a297a40\nrefs/heads/exec/t139-t143=242324f71aee09dd4e1417fa0d8c39ce6aaa29ab\nrefs/heads/exec/t140=0cf390b00058c29139d0f291accc99eb9451b3dd\nrefs/heads/exec/t141=86aeeed273eccda48cc867df763ca35a7d195e6d\nrefs/heads/exec/t142=d6027ae04f95a48de2d8014a4d93affac230d123\nrefs/heads/exec/t144=e86258d997ce69691821884825e2653c466ef19f\nrefs/heads/exec/t145=d56776b80762e3b5876135924091fa5b8767749d\nrefs/heads/exec/t145-a2=ac7fe971e23b750b0b2a25196e4530c0b2114494\nrefs/heads/exec/t146=dee654f7754470ff13491b1a708066bfa85c5b60\nrefs/heads/exec/t146-a2=1f008f5282b1602b12dd7e91c80d8355aa487fbb\nrefs/heads/exec/t146-a3=4b1f401ce237f48d5471cd5758f0229bef5c5ee7\nrefs/heads/exec/t146-a4=a542169b15ddba2521e0188bbb79084b651e61f4\nrefs/heads/exec/t147=3c4c3576d42b43bae332e49b943e206723c688eb\nrefs/heads/exec/t148=59dddee87090d5de3e620b2a5ae9478684c36f3e\nrefs/heads/exec/t149=d87d2511ffc03638b407ae598a61dd79da424a5a\nrefs/heads/exec/t150=7a6c04c96a1184b8352d8c75ee0ae03fb8b02a3a\nrefs/heads/exec/t151=e170d0cc7a6e2f6c7c4bd5f1f1df669700754a73\nrefs/heads/exec/t152=d39c2f2d002f371bc63cdbece9b28ae78faed0db\nrefs/heads/exec/t153=b52b335fbe4b33ff4726d4b6662dbe309d96599b\nrefs/heads/exec/t154=024f758475066ffb398f3c7cfe60f89f374d7dc1\nrefs/heads/exec/t155=ad25f54f0c8d9e7d736efc34a32dafff07aa4c7b\nrefs/heads/exec/t156=6975642f330aa374939339ba1432b109e9190223\nrefs/heads/exec/t156b=96729d336f3dbacd6f47b6f11cef458bd395a8b7\nrefs/heads/exec/t157=30072c46ad0798c2dad7db9924f5ef91eadfdcf4\nrefs/heads/exec/t158=19d9360916f3f002c5b42a34cc4ab5b208b84e38\nrefs/heads/exec/t159=1858eee7be758c8c40657a47f54265d0d9aac126\nrefs/heads/exec/t160=3165a4b120c9f202a2efc73c6ece03391fe9cf9d\nrefs/heads/exec/t161=58254d15cde4fbbbe3bfdffee8f73f5965a482fe\nrefs/heads/exec/t162=3ecc21d62e54bb45f0b0a1764d69ab88cc7a2662\nrefs/heads/exec/t163=094931687d2b48b3faab55f60f8d1af5e6dd6340\nrefs/heads/exec/t164=32db2647dab7a1a024e9fe86a100a0f390acd252\nrefs/heads/exec/t164d=46316a709953318bda661c9bc40c2c06acb9ec29\nrefs/heads/exec/t164e=1802ca1754133e8df3af51af22f57ad1a3963421\nrefs/heads/exec/t165=8a8cc3974a0eec1179e7923cd6a726aa886a82d2\nrefs/heads/fix/t251-untrusted-turn=b4fb9781539bef7d7759630598c9dc224454b3a3\nrefs/heads/keep/T-249-1-a1=ed080306faea900d7c5b26f732b2f05e0c68059a\nrefs/heads/keep/T-249-1-a2=0c3da7adedf5a2c0a61af32cf3d1bb2bb39b6083\nrefs/heads/keep/T-257-1-a1=e9e9f2db8ce6f2c50b453a868c8bcaa026e9fa8b\nrefs/heads/keep/T-257-1-a2=5484315a5e318bce557dcc32e429f5d251453e84\nrefs/heads/main=f80d5cdbf0e1b62de864300eff7bb4497f8c4c70\nrefs/heads/t216-issues-controller-first=137ea70dd4be53f0d6aafa0f15b7baff35fff466\nrefs/remotes/origin/main=fbb842fe81090e93e523c6abf31b103baeac45cd\nrefs/synara/checkpoints/OTk3MDQxODktZjQ1Zi00NDBlLWEyZGItNzk0MWQ2YjRiMmM3/message-start/MWFhNjY5YmEtMzQ2ZC00Y2EyLThkMTQtMGI2MTg4MGZiOGIz=469dc8bc8713dee3f52ef65888f28115dcc6f068\nrefs/synara/checkpoints/OTk3MDQxODktZjQ1Zi00NDBlLWEyZGItNzk0MWQ2YjRiMmM3/turn-start/MDFhMTFlZTgtNGM1Ni03N2QxLWI4OTItMWJiNGI4ZmQ3ZTA2=469dc8bc8713dee3f52ef65888f28115dcc6f068\nrefs/synara/checkpoints/OTk3MDQxODktZjQ1Zi00NDBlLWEyZGItNzk0MWQ2YjRiMmM3/turn/0=469dc8bc8713dee3f52ef65888f28115dcc6f068\nrefs/synara/checkpoints/OTk3MDQxODktZjQ1Zi00NDBlLWEyZGItNzk0MWQ2YjRiMmM3/turn/1=f89fe517f34f9c88f88f41a55d85e7955d201f15\nrefs/tags/v0.1.0=6dcfacf5889422f1c63a03bd9aab2168100af0fb\nrefs/tags/v0.1.1=2754c6bf8dfd90ed3c30f3f4532c2c2de6b94816\nrefs/tags/v0.1.2=dff00ec9ca4feadaffba689774455bdef1ba3cea\nrefs/tags/v0.1.3=f7b176e887f5eaaac319f4107a589e506d5e60e7",
+        "requested_at": "2026-11-09T01:13:29.535Z",
+        "launch_id": "91743250-92c8-4414-ba40-e19ed4e9411b",
+        "runtime_identity": {
+          "launch": "91743250-92c8-4414-ba40-e19ed4e9411b",
+          "thread": "eaa8bb47-fc7d-4e65-834c-b8fc2f55b98f",
+          "shell_pid": 66239,
+          "leader_pid": 66241,
+          "native_session": "01a1bdde-36e6-71c0-911c-b674fc780435"
+        },
+        "state": "needs_fix",
+        "result": {
+          "verdict": "需修复",
+          "findings": [
+            {
+              "location": {
+                "path": "workbench/tests/test_t258_codex_late_start.ts",
+                "line": 151
+              },
+              "failure_scenario": "[P2，完成条件覆盖缺口] 完成条件没有覆盖已绑定 runtime_identity.leader_pid 与 pane/live leader 不同的反例。只把 panes.ts:1927 的 (bound.leader_pid === null || bound.leader_pid === pane.leader) 替换为 true，原 117 案仍 117/117、exit 0；冻结 T-257 模块也 104/104、exit 0。定向探针令 worker 的 current_attempt.runtime_identity.leader_pid 或 reviewer 的 review.runtime_identity.leader_pid 为 4099，pane/live leader 保持 4101：原候选两案均拒绝 identity_conflict；同一变异两案都错误清除 failed、进入 busy，缺少拒绝的断言失败。因此该变异不是等价变异，现有完成条件会接受明显违反进程身份契约的实现。当前候选生产守卫本身正确，本项不是声称其已存在该漏洞。",
+              "suggestion": "由主控先处理本卡“仅逐字节恢复”的范围限制，允许对新增 T-258 测试做最小补充；给 worker 与 reviewer 增加非空已绑定 leader PID 失配反例，断言拒绝、启动失败及原 active 保留、不重发输入。保留 leader_pid=null 的合法晚观察正例。用相同删守卫变异证明新增检查会在业务断言上失败，候选通过；不需要改生产逻辑或冻结的 oracle_paths/acceptance/REVIEW.md。"
+            }
+          ],
+          "review_requirements": {
+            "completion_conditions_sufficiency": true,
+            "mutation_checks": {
+              "min": 2,
+              "max": 5,
+              "workspace": "/Users/luckye/Library/Application Support/a2a-orchestrator/review-copies/86165bed-b079-406f-a205-ae4e7144abbf",
+              "report_section": "完成条件与变异检查"
+            }
+          },
+          "report": {
+            "结论与范围": "STATUS: FAIL（完成条件强度）；verdict：需修复。SUMMARY: 1 项 P2 验收覆盖缺口，0 项已复现的当前候选生产缺陷。TARGET: C=9d6883239d2757e8899d1894999837c1e0b61617，base=172b2f17566f923b2e0be8f7d21fc0b189b83fa2，verification=617b4f51-4177-4dc0-809d-78d43c50d6b7，M=1b2dc59aaae096e5ae03ab07c0da4a39143803b9。RELEASE: NO_GO，先补齐已证实的进程身份反例覆盖。审查只在门禁一次性副本中变异，未修改候选/worker worktree、审查目录、Git 元数据或正式后台，未提交、集成、写请求文件或启动真实 CLI。",
+            "来源与路径核对": "已读 AGENTS.md、REVIEW.md、T-258 ticket、MAP/CONTEXT/intent，以及 49c7b9a9435f68aec38a862125b8f00220b9b3af 中 RESULTS-FINAL.md / SELF-CHECK-FINAL.md。通过主仓库 git show 只读逐字节比较：三个恢复文件均同时等于当前 C、指定来源 49c7b9a... 和历史已测 4c93144df22d486a2d9bf3e948b3e7084723ae6e。一次性副本内 65 个 workbench/src 与包配置文件均与 C 一致，C 到 M 的产品输入无差异。base 到 C 仅改变任务卡允许的三文件及 worker/a4 新证据；冻结 acceptance、REVIEW.md、.project-map 和两份 T-257 oracle 文件的 git diff exit 0。卡外改动：无。源码恢复与两个测试对应目标；a4 来源索引、逐案摘要、小运行器与中文报告是恢复交付证据，未见越界的新实现或旧证据重写。",
+            "独立契约与行为审查": "STATUS: FAIL（仅指验收不足）。预期来自冻结 T-258 Acceptance 和任务卡核心契约，新增测试不是 oracle。已沿 drain 的真实 120 秒期限、daemon 的 launch 身份检查、signal 的 envelope/原始派发认领、confirmLateCodexStart、Stop 转交链检查。可信原始 UPS 才能恢复唯一 native_session_unbound；scan 不清错；当前 attempt/fence/spec、review/worker/candidate/verification、独立 session/thread/launch 和进程身份应保持一致；异步观察后须复核；不可信 hook、其他失败、中断继续拒绝；输入与交付不能重复。baseline 117/117、exit 0。额外 worker/reviewer 已绑定 leader 失配探针对原候选 2/2 PASS，验证现有生产守卫确实拒绝；但现有完成条件漏检删除它的错误实现，见变异项 M5。编排、异步、身份、文件及副作用适用；检索/记忆和供应商模型理解 N/A。",
+            "完成条件与变异检查": "全部从 /Users/luckye/Library/Application Support/a2a-orchestrator/review-copies/86165bed-b079-406f-a205-ae4e7144abbf 执行；先跑原候选，再逐个只改副本中的 workbench/src/panes.ts，每次 finally 恢复并核对原字节。实际批量执行命令：python3 review-artifacts/run_mutations.py。该脚本及每项 .patch、原始 .log、逐案 .json、*-result.json 已保留。五项均运行同一完成条件 /opt/homebrew/Cellar/node/26.5.0/bin/node --test workbench/tests/test_t258_codex_late_start.ts，环境 T258_SUMMARY 指向各自的新摘要文件，未改测试断言。\n1. M1 m1_no_recovery：把 await this.confirmLateCodexStart(pane, value); 改为 void 0;。命令：T258_SUMMARY=\"$PWD/review-artifacts/m1_no_recovery.json\" /opt/homebrew/Cellar/node/26.5.0/bin/node --test workbench/tests/test_t258_codex_late_start.ts。结果 exit 1，31 PASS/86 FAIL；正例在 verified late UPS recovers only the startup absence 断言失败，确实检出不恢复。\n2. M2 m2_no_recheck：删除 processInfo await 后的第二次 assertCurrent()。命令：T258_SUMMARY=\"$PWD/review-artifacts/m2_no_recheck.json\" /opt/homebrew/Cellar/node/26.5.0/bin/node --test workbench/tests/test_t258_codex_late_start.ts。结果 exit 1，114 PASS/3 FAIL；replaced-during-read、trace-failed-during-read、reviewer refuses changed-during-read 检出越过异步撤销/失败。\n3. M3 m3_wrong_candidate：删除 task.candidate_commit === review.candidate_commit 条件。命令：T258_SUMMARY=\"$PWD/review-artifacts/m3_wrong_candidate.json\" /opt/homebrew/Cellar/node/26.5.0/bin/node --test workbench/tests/test_t258_codex_late_start.ts。结果 exit 1，116 PASS/1 FAIL；reviewer refuses candidate 报 Missing expected rejection。\n4. M4 m4_ignore_trust：将恢复检查中的 currentTurnTrust(...) === \"verified\" 替换为 true。命令：T258_SUMMARY=\"$PWD/review-artifacts/m4_ignore_trust.json\" /opt/homebrew/Cellar/node/26.5.0/bin/node --test workbench/tests/test_t258_codex_late_start.ts。结果 exit 1，116 PASS/1 FAIL；untrusted-hook 在 missing or mismatched proof cannot recover 断言失败。\n5. M5 m5_replace_bound_leader：将 (bound.leader_pid === null || bound.leader_pid === pane.leader) 替换为 true。命令：T258_SUMMARY=\"$PWD/review-artifacts/m5_replace_bound_leader.json\" /opt/homebrew/Cellar/node/26.5.0/bin/node --test workbench/tests/test_t258_codex_late_start.ts。结果 exit 0，117/117 PASS，错误实现存活。再运行 /opt/homebrew/Cellar/node/26.5.0/bin/node workbench/tests/test_t257_codex_stop_continuation.ts \"$PWD\" \"$PWD/review-artifacts/t257-m5.json\"，冻结 oracle 模块仍 104/104、exit 0。\nM5 非等价性确认：在 review-artifacts/bound-leader-probe.ts 增加诊断场景，固定已绑定 leader=4099、pane/live leader=4101，分别测 worker 与 reviewer。命令为 T258_SOURCE_ROOT=\"$PWD\" T258_SUMMARY=\"$PWD/review-artifacts/sentinel-candidate.json\" /opt/homebrew/Cellar/node/26.5.0/bin/node --test '--test-name-pattern=review sentinel bound-leader mismatch' \"$PWD/review-artifacts/bound-leader-probe.ts\"；候选 exit 0、2/2 PASS。同一 M5 再执行相同命令，仅摘要改 sentinel-m5.json，exit 1、两案 FAIL，错误实现 failed=null/state=busy，报 Missing expected rejection: bound leader mismatch must refuse recovery。诊断探针没有替换或修改候选测试及冻结验收。结论：4/5 变异被既有条件拒绝，M5 没有；缺已绑定非空 leader 失配的 worker/reviewer 反例，完成条件不足。",
+            "真实入口与版本边界": "已只读核对主控 controller/RESULTS-NEWBASE.md、e2e-parent-newbase-01-summary.json、e2e-candidate-newbase-01-summary.json 及两份原始 JSON；摘要全部共享字段与逐项 details 一致。父版 source_head=172b2f...，生产期限自然经过 120.008 秒后晚启动，真实 task_complete 后仍保留失败，defect_reproduced=true，8 项业务断言失败；候选 source_head=9d688323...，期限 120.003 秒，晚启动恢复事件在原期限之后，8 项业务检查通过：工作中 worker_working、submit/issue 各一次、错误 session 拒绝一次、请求不重复执行、回执 Stop 复用结果、完成后 idle、完成 attempt 可回收。主控报告退出分别 1/0，原报告状态 FAIL/PASS，无 preconditions_unmet、diagnostic_errors 或 cleanup_errors，自有资源已清理且目录当前不存在。这些是本轮冻结候选的真实 worker 入口证据，未复用旧八项 PASS。reviewer 的真实 review_submit/reclaimReview 未由该 worker E2E 覆盖；这里仅有模块与定向身份探针证据。审查未启动额外真实 CLI。",
+            "结构审查": "design-integrity-review STATUS: PASS，未确认本候选范围内结构缺陷。失败产生与恢复均归 Panes 所有；signal 是真实调用者，原始 UPS 和进程证据决定恢复；先持久记录恢复，再清错；无输入重发、期限延长、新平行 API、依赖或兼容双路径。Deep modules：新增私有检查集中恢复前提，没有浅转发层；Ubiquitous language 保持 attempt、原生会话、派发记录；本次是既有实现恢复，无新增跨层 Tracer bullet。E2E 异常明确区分 FAIL/INCOMPLETE，诊断与清理由夹具拥有。运行了 design_integrity.py --cwd . --base 172b2f... --format json，但副本无 Git，返回 root=null，不能把空 findings 当作有效扫描证明；结论来自固定 diff 与真实调用链的人工检查。",
+            "回归、边界与清理": "原候选额外执行 /opt/homebrew/Cellar/node/26.5.0/bin/node workbench/tests/test_t257_codex_stop_continuation.ts \"$PWD\" \"$PWD/review-artifacts/t257-candidate.json\"：104/104 PASS、exit 0；执行 /opt/homebrew/Cellar/node/26.5.0/bin/node workbench/tests/test_t251_hook_cwd.ts \"$PWD\" \"$PWD/review-artifacts/native-origin-candidate.json\"：13/13 PASS、exit 0。没有运行无关全套。所有本次 SQLite/rollout 临时夹具先记录目录、文件数、字节数及清理状态再删除；目前无 t258-module-* 或 t257-module-* 遗留。变异 patch、命令、诊断测试及原始失败输出保留在一次性副本 review-artifacts/，不进集成；最终三个恢复文件及整个产品输入再次逐字节等于 C。project-map status 在无 Git 副本中 exit 1，6 个 Verified 字段因提交号不能按日期校验，属于副本环境限制，不能据此宣称地图 PASS；worker 已报告的 README/地图同步仍归主控，README:1476-1477 保留旧启动恢复限制描述，集成时需同步。",
+            "完成报告": "Works：当前候选 117 案、两案独立 leader 失配探针通过；已核对本轮真实 worker 入口红绿。No regression：T-257 104 案及 native-origin 13 案通过，冻结验收未改。Risk / undo：验收条件漏检删除已绑定 leader 守卫的错误实现，结论需修复；最小后续是明确允许补充新增测试并对同一变异复验，不需要改生产守卫。副本中的所有生产变异已还原，未影响原候选，无需产品回滚。整票不能据现有机械绿态判 PASS。"
+          },
+          "turn_id": "01a1bdde-4e21-7bd1-9a6a-2f483567ab36",
+          "received_at": "2026-11-09T01:19:15.554Z"
+        }
+      }
+    },
+    "records": [
+      {
+        "id": "3aa6ec63-859a-4bfd-8dc5-323d9a967839",
+        "schema": 1,
+        "kind": "issue",
+        "from": "worker:6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+        "to": "executor",
+        "reply_to": null,
+        "refs": [
+          "task:a2a+T-258-1",
+          "attempt:5248ccff-00a5-4262-9ce7-655b7615f704",
+          "thread:6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+          "turn:01a1bbd3-f19b-7362-9fd6-3e2d9557f047"
+        ],
+        "created_at": "2026-11-08T16:04:08.720Z",
+        "body": "T-258 worker已完成初版模块红绿（91项，父版72失败、候选全过）。真实入口预检在本attempt worktree运行，PermissionError: [Errno 1] Operation not permitted: '/bin/ps'，未启动后台/CLI，未绕过；完整输出 evidence/2026-11-08-batch34/T-258/worker/e2e-parent-sandbox-01.{json,log}。已准备 workbench/tests/test_t258_codex_late_start_e2e.py，请主控按本卡授权在沙箱外运行：cwd=/Users/luckye/Library/Application Support/a2a-orchestrator/worktrees/a2a/T-258-1-a1；前置：本worktree既有node_modules依赖可用，node26.5，codex交互CLI、私有hc缓存可用，最多一个探针且审查时不跑。红态命令 PYTHONDONTWRITEBYTECODE=1 python3 workbench/tests/test_t258_codex_late_start_e2e.py --revision 6bdc629da2c930ce201632a49bf5476b6b7ed7dc --summary evidence/2026-11-08-batch34/T-258/worker/e2e-parent-outside-01.json；绿态同命令去掉--revision并用新summary路径，最终提交后可指定该提交。探针只在隔离源码首次paste_written后SIGSTOP测试自己的Codex领导者，原120秒期限自然触发后SIGCONT；原始hook原样转交，不写rollout/DB，不启动Claude，无auth复制。业务断言：晚身份确实晚于deadline；工作中reclaim=worker_working；真实task_complete后submit/issue各受理一次；错误session请求=relay_identity_mismatch；回执Stop只读回旧结果；完成后可reclaim。未命中场景/原生未启动=INCOMPLETE，不能算红态。请通过真实issue答复提供来源明确的摘要/原始输出。我继续模块不变式与相关回归，不等待此探针才完成局部交付。",
+        "task_id": "a2a+T-258-1",
+        "attempt_id": "5248ccff-00a5-4262-9ce7-655b7615f704",
+        "thread_id": "6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+        "turn_id": "01a1bbd3-f19b-7362-9fd6-3e2d9557f047",
+        "number": 1,
+        "title": "T-258真实CLI探针被沙箱拒绝，请主控运行已备脚本",
+        "blocking": false,
+        "issue_id": "3aa6ec63-859a-4bfd-8dc5-323d9a967839",
+        "controller_launch": "55d61e9f-3657-41c2-9827-8cfd5c04cb9b"
+      },
+      {
+        "id": "61b1dff8-0e86-4571-be89-5a5d152081c2",
+        "schema": 1,
+        "kind": "issue",
+        "from": "worker:6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+        "to": "executor",
+        "reply_to": null,
+        "refs": [
+          "task:a2a+T-258-1",
+          "attempt:5248ccff-00a5-4262-9ce7-655b7615f704",
+          "thread:6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+          "turn:01a1bbd3-f19b-7362-9fd6-3e2d9557f047"
+        ],
+        "created_at": "2026-11-08T16:04:09.135Z",
+        "body": "本候选只改panes.ts；project_map.py status报告Problems 0、Stale living docs 1：workbench/README.md covers panes.ts，当前为uncommitted changes to covered files without a doc edit。README与.project-map不在本卡allow，不能自行编辑。建议主控在集成前同步README运行时身份段：Codex worker仅在原始派发的合法UPS、当前attempt/fence/session/spec、根rollout及前台身份均核对后恢复native_session_unbound；扫描本身不恢复，不清其他failure/不可信hook，不重放输入。受管reviewer不在此新增恢复路径（现有边界不变）；本票两次故障角色均worker。需随后更新地图Verified并重跑status。模块最终104项全过，原版73失败、31通过；去掉恢复证明检查的变异21失败。真实入口红绿及独立审查仍INCOMPLETE，按上一个issue交主控运行。",
+        "task_id": "a2a+T-258-1",
+        "attempt_id": "5248ccff-00a5-4262-9ce7-655b7615f704",
+        "thread_id": "6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+        "turn_id": "01a1bbd3-f19b-7362-9fd6-3e2d9557f047",
+        "number": 2,
+        "title": "T-258卡外living doc需主控同步",
+        "blocking": false,
+        "issue_id": "61b1dff8-0e86-4571-be89-5a5d152081c2",
+        "controller_launch": "55d61e9f-3657-41c2-9827-8cfd5c04cb9b"
+      },
+      {
+        "id": "2c53f9f3-e519-43d8-8235-259ba9b4f1e1",
+        "schema": 1,
+        "kind": "answer",
+        "from": "executor",
+        "to": "worker:6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+        "reply_to": "3aa6ec63-859a-4bfd-8dc5-323d9a967839",
+        "refs": [
+          "task:a2a+T-258-1",
+          "attempt:5248ccff-00a5-4262-9ce7-655b7615f704",
+          "thread:6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+          "turn:01a1bbd3-f19b-7362-9fd6-3e2d9557f047",
+          "issue:3aa6ec63-859a-4bfd-8dc5-323d9a967839",
+          "controller-launch:55d61e9f-3657-41c2-9827-8cfd5c04cb9b",
+          "role-request:94be9df4-1496-4c90-8a11-f3218398fa32",
+          "message:04664cfd-2dc9-4dc4-84f0-833306f9e5df"
+        ],
+        "created_at": "2026-11-08T16:06:11.710Z",
+        "body": "主控已在沙箱外运行父版探针，结果不是红态，而是 INCOMPLETE。完整文本已提交主仓库 2ee4883d3，绝对目录 /Users/luckye/Documents/Code/a2a/evidence/2026-11-08-batch34/T-258/controller/：e2e-parent-01.json/.log、e2e-parent-01-assessment.json、foreign-command-parser-probe.json。暂停实际自有 leader 24107 后，等待140秒未观察到 native_session_unbound；压缩timeline只保留派发/paste/turn_submitted，缺暂停后的完整pane_status和其他失败类型，所以原因仍未知。自有后台/core/fixture清理成功，正式后台95522及用户core未动。请先修探针诊断：保存暂停前后、等待超时前的真实pane_status和未筛掉的失败事件（不含凭据/私有推理），核对SIGSTOP是否改变shell job control/身份；不要盲重跑，也不要延长/缩短生产deadline或直接注入failed。单独已复现一个探针输入缺陷：status --session wrong-session 会被CLI参数校验以exit2 invalid command arguments拒绝，不会产生第三个relay文件。应使用真实CLI支持session参数的请求制造失配（例如合法submit形状但错误session），保持身份拒绝/不重复执行的断言，不能删除负例。修好后通过新issue给主控新的精确命令，主控再跑固定父版和候选。当前候选8d54f436已接收，但尚不verify或集成。另请核对同一超时分支在reviewer上的可达性：生产deadline同时覆盖worker和reviewer，而新增恢复限定worker；当前卡/票未把reviewer列为不做，不能仅因两次现场都是worker便断言无需处理。先做最小可证伪检查并给出真实结论；若正确修复需要卡外生产文件，issue说明，不自行扩范围或权限。README/living-doc由主控负责同步，你不改卡外文档；你的自查不替代独立审查。所有exec外层cwd保持自己的worktree；主仓库新证据只用绝对路径只读。",
+        "task_id": "a2a+T-258-1",
+        "attempt_id": "5248ccff-00a5-4262-9ce7-655b7615f704",
+        "thread_id": "6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+        "turn_id": "01a1bbd3-f19b-7362-9fd6-3e2d9557f047",
+        "number": 1,
+        "title": "T-258真实CLI探针被沙箱拒绝，请主控运行已备脚本",
+        "blocking": false,
+        "issue_id": "3aa6ec63-859a-4bfd-8dc5-323d9a967839",
+        "controller_launch": "55d61e9f-3657-41c2-9827-8cfd5c04cb9b",
+        "message_id": "04664cfd-2dc9-4dc4-84f0-833306f9e5df",
+        "bundle_id": "f64b77e7-dbca-4baf-81e2-63a10a310bde"
+      },
+      {
+        "id": "e90c80ed-271a-4476-9136-63f6480e93c9",
+        "schema": 1,
+        "kind": "disposition",
+        "from": "system",
+        "to": "worker:6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+        "reply_to": "2c53f9f3-e519-43d8-8235-259ba9b4f1e1",
+        "refs": [
+          "task:a2a+T-258-1",
+          "attempt:5248ccff-00a5-4262-9ce7-655b7615f704",
+          "thread:6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+          "turn:01a1bbd3-f19b-7362-9fd6-3e2d9557f047",
+          "issue:3aa6ec63-859a-4bfd-8dc5-323d9a967839",
+          "controller-launch:55d61e9f-3657-41c2-9827-8cfd5c04cb9b",
+          "role-request:94be9df4-1496-4c90-8a11-f3218398fa32",
+          "message:04664cfd-2dc9-4dc4-84f0-833306f9e5df"
+        ],
+        "created_at": "2026-11-08T16:06:12.024Z",
+        "body": "",
+        "task_id": "a2a+T-258-1",
+        "attempt_id": "5248ccff-00a5-4262-9ce7-655b7615f704",
+        "thread_id": "6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+        "turn_id": "01a1bbd3-f19b-7362-9fd6-3e2d9557f047",
+        "number": 1,
+        "title": "T-258真实CLI探针被沙箱拒绝，请主控运行已备脚本",
+        "blocking": false,
+        "issue_id": "3aa6ec63-859a-4bfd-8dc5-323d9a967839",
+        "controller_launch": "55d61e9f-3657-41c2-9827-8cfd5c04cb9b",
+        "message_id": "04664cfd-2dc9-4dc4-84f0-833306f9e5df",
+        "bundle_id": "f64b77e7-dbca-4baf-81e2-63a10a310bde",
+        "action": "delivered"
+      },
+      {
+        "id": "f82fdfe2-35a2-4f61-8aea-a6a0773bb0d3",
+        "schema": 1,
+        "kind": "issue",
+        "from": "worker:6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+        "to": "executor",
+        "reply_to": null,
+        "refs": [
+          "task:a2a+T-258-1",
+          "attempt:5248ccff-00a5-4262-9ce7-655b7615f704",
+          "thread:6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+          "turn:01a1bbe9-016b-7350-9a3a-a571c1447c69"
+        ],
+        "created_at": "2026-11-08T16:24:10.211Z",
+        "body": "已按主控#73完成并提交本轮修订，完整候选：7df553913fb2e8f2b9f0f096aa9c9b59d63f8135（父候选8d54f436ae758ddfd3f30a28d64e060f0bd7bed8）；worktree干净，额外目录改动无。报告 evidence/2026-11-08-batch34/T-258/worker/RESULTS-02.md。\n事实：reviewer同样经过首次输入120秒deadline；先写测试后，旧8d54在合法reviewer的scan/UPS与UPS/scan两项均late_start_unverified。最小修复仍只在panes.ts，核对当前review、原worker attempt、verification/candidate/card、独立session/thread/workspace/launch与runtime，再恢复同一启动失败。当前117/117 PASS，旧8d54为115过2失败，不安全恢复mutant为85过32失败，T257当前104/104 PASS。中间错误限定拒绝码和扫描临时夹具的异常输出均保留并解释，未冒充产品缺陷。\n探针：新增暂停前后/每5秒/超时前/清理前真实pane_status、pane_process_info、leader/shell的PID/PPID/PGID/TPGID/STAT/comm及所有事件类别（去除凭据/正文/私有推理）。保留生产deadline。新增--diagnose-pause仅观察5秒、始终INCOMPLETE，用来先核对SIGSTOP是否破坏job control/身份；本轮未再启动真实CLI。foreign改成完整合法submit形状但错误session；真实gate CLI已证明原status exit2不落盘，新submit exit0 queued且delivered=false并落盘。relay身份拒绝和去重断言保留，尚待真实入口验证。\n请先在沙箱外运行下面诊断，外层cwd务必是 /Users/luckye/Library/Application Support/a2a-orchestrator/worktrees/a2a/T-258-1-a1；先正常准备已有workbench/node_modules（本轮临时只读链接已移除）、Node26.5、Codex交互CLI与私有hc。单次一个探针、审查期间不跑，不复制auth、不改全局配置。主控证据目录已存在，每次用新summary；若路径已存在换新后缀。\nPYTHONDONTWRITEBYTECODE=1 python3 workbench/tests/test_t258_codex_late_start_e2e.py --revision 6bdc629da2c930ce201632a49bf5476b6b7ed7dc --diagnose-pause --summary /Users/luckye/Documents/Code/a2a/evidence/2026-11-08-batch34/T-258/controller/e2e-parent-pause-02.json\n诊断exit2/INCOMPLETE为模式预期。若观察证明暂停破坏前提，停止该方法并回传事实，不能盲重跑。只有诊断支持可用shell及原始身份持续存在，才按同一cwd依次运行：\nPYTHONDONTWRITEBYTECODE=1 python3 workbench/tests/test_t258_codex_late_start_e2e.py --revision 6bdc629da2c930ce201632a49bf5476b6b7ed7dc --summary /Users/luckye/Documents/Code/a2a/evidence/2026-11-08-batch34/T-258/controller/e2e-parent-02.json\nPYTHONDONTWRITEBYTECODE=1 python3 workbench/tests/test_t258_codex_late_start_e2e.py --revision 7df553913fb2e8f2b9f0f096aa9c9b59d63f8135 --summary /Users/luckye/Documents/Code/a2a/evidence/2026-11-08-batch34/T-258/controller/e2e-candidate-02.json\n真实父版红态、候选绿态、真实工作中worker_working/完成后reclaim及独立审查仍INCOMPLETE。README由主控处理，status仍1项stale。异常自查：counterfactual.py的except仅打印保留夹具路径后raise，属运行器诊断；新增清理前诊断异常记diagnostic_errors且保持INCOMPLETE，不吞成PASS。\n另请核对已有门禁repair上下文。core.ts submit要求当前turn匹配，且替换已接收candidate须有效repair；缺少时会stale_turn/candidate_conflict。旧8d54已接收，本轮新commit尚未submit。我无法从issue答复确认repair已经建立；请主控按既有门禁建立或确认有效repair，再答复本会话，我将显式submit新SHA一次。不改卡、不自行回收/重派或写gate状态。此blocking针对需主控提供真实诊断和候选替换上下文，非申请新权限。",
+        "task_id": "a2a+T-258-1",
+        "attempt_id": "5248ccff-00a5-4262-9ce7-655b7615f704",
+        "thread_id": "6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+        "turn_id": "01a1bbe9-016b-7350-9a3a-a571c1447c69",
+        "number": 3,
+        "title": "T258探针诊断与reviewer修订已提交，请先诊断并核对repair上下文",
+        "blocking": true,
+        "issue_id": "f82fdfe2-35a2-4f61-8aea-a6a0773bb0d3",
+        "controller_launch": "55d61e9f-3657-41c2-9827-8cfd5c04cb9b"
+      },
+      {
+        "id": "bb45c415-5957-463f-9036-39205dbe398c",
+        "schema": 1,
+        "kind": "issue",
+        "from": "worker:59ac4499-e9f9-436b-bcbd-30cbbb934291",
+        "to": "executor",
+        "reply_to": null,
+        "refs": [
+          "task:a2a+T-258-1",
+          "attempt:3e345806-0c27-4a77-887e-26b40b36834e",
+          "thread:59ac4499-e9f9-436b-bcbd-30cbbb934291",
+          "turn:01a1bbfb-3da3-7db3-bc9f-a4cf7d8cff27"
+        ],
+        "created_at": "2026-11-08T16:35:41.213Z",
+        "body": "BLOCKED：新 attempt 已恢复卡内旧修订并以当前身份提交检查点 4c93144df22d486a2d9bf3e948b3e7084723ae6e，工作树干净，未 submit。当前模块117/117 PASS；同一测试对本轮基线b7cee33c失败75项；无守卫变异失败32项；T257的104项和原生来源13项PASS。完整记录：evidence/2026-11-08-batch34/T-258/worker/RESULTS-03.md。\n新e2e已删除SIGSTOP和paste_written注入，改为隔离CODEX_HOME的合法必需MCP initialize等待；仅保留hook时刻观察。MCP stdio协议烟测通过，但真实CLI时序未知，不能称方案PASS。短诊断应先证明等待中CLI/shell仍前台存活、原turn_submitted存在、native session/turn未建立，释放后原任务只开始一次。若已有身份或进程异常，必须INCOMPLETE，不接着跑完整120秒。\n本沙箱尝试短诊断，在/bin/ps预检抛PermissionError: [Errno 1] Operation not permitted；见a2-startup-sandbox-01.json/.log。没有启动后台/core/Codex探针，也没有绕过权限。请按本卡授权在沙箱外只运行下一条短诊断，并将来源明确的summary、stdout/stderr、退出码和清理结果通过本issue答复回传。\n外层cwd必须是 /Users/luckye/Library/Application Support/a2a-orchestrator/worktrees/a2a/T-258-1-a2 。前置：现有稳定依赖 /Users/luckye/Documents/Code/a2a/workbench/node_modules 和主控持有hc缓存 /private/tmp/t258-hc-cache-s8lk5bzy 可读；一次仅一个真实Codex探针，审查期间不跑。脚本新增必需--dependencies参数，复制源直接链接其resolve后的稳定目录，不依赖worker临时链接；本轮临时链接已删除，既有依赖和主控缓存均未改。\n精确命令：\nENCHANTED_HC_CACHE_DIR=/private/tmp/t258-hc-cache-s8lk5bzy PYTHONDONTWRITEBYTECODE=1 python3 workbench/tests/test_t258_codex_late_start_e2e.py --revision b7cee33c13c32b84ee07048a697d1b938a5d8116 --dependencies /Users/luckye/Documents/Code/a2a/workbench/node_modules --diagnose-startup --summary /Users/luckye/Documents/Code/a2a/evidence/2026-11-08-batch34/T-258/controller/mcp-startup-diagnostic-01.json\nsummary已存在则改新名。诊断exit2是模式本身预期，只有diagnostic_mechanism=PASS且证据符合上述前提才可继续原120秒父版/候选红绿；本次不请求盲跑完整模式。收到诊断结果前本worker等待，不交付。\n另：project_map status提示workbench/README.md stale，按卡由主控承担README/地图。额外目录改动：无。旧RESULTS.md/RESULTS-02.md明确在03报告中标为历史，不冒用旧结论。",
+        "task_id": "a2a+T-258-1",
+        "attempt_id": "3e345806-0c27-4a77-887e-26b40b36834e",
+        "thread_id": "59ac4499-e9f9-436b-bcbd-30cbbb934291",
+        "turn_id": "01a1bbfb-3da3-7db3-bc9f-a4cf7d8cff27",
+        "number": 1,
+        "title": "T-258 a2：沙箱拒绝进程观察，请主控运行MCP启动等待短诊断",
+        "blocking": true,
+        "issue_id": "bb45c415-5957-463f-9036-39205dbe398c",
+        "controller_launch": "55d61e9f-3657-41c2-9827-8cfd5c04cb9b"
+      },
+      {
+        "id": "bfdfaf94-60ec-4c66-adc3-54b10dac3490",
+        "schema": 1,
+        "kind": "answer",
+        "from": "executor",
+        "to": "worker:59ac4499-e9f9-436b-bcbd-30cbbb934291",
+        "reply_to": "bb45c415-5957-463f-9036-39205dbe398c",
+        "refs": [
+          "task:a2a+T-258-1",
+          "attempt:3e345806-0c27-4a77-887e-26b40b36834e",
+          "thread:59ac4499-e9f9-436b-bcbd-30cbbb934291",
+          "turn:01a1bbfb-3da3-7db3-bc9f-a4cf7d8cff27",
+          "issue:bb45c415-5957-463f-9036-39205dbe398c",
+          "controller-launch:55d61e9f-3657-41c2-9827-8cfd5c04cb9b",
+          "role-request:94be9df4-1496-4c90-8a11-f3218398fa32",
+          "message:32a69d88-ea8b-44f8-b1b5-2d2c0e9616c4"
+        ],
+        "created_at": "2026-11-08T16:40:51.457Z",
+        "body": "主控已按本卡授权在沙箱外完成短诊断、父版红态和候选绿态。根目录证据已提交 main 7d7dd612c（含之前a8f77bca9诊断），绝对路径 /Users/luckye/Documents/Code/a2a/evidence/2026-11-08-batch34/T-258/controller/。先读取 e2e-mcp-results-01.json（45KB，完整身份/命令/退出码、时序、八项业务断言、拒绝码、回收和清理事实）及 mcp-diagnostic-04-assessment.json。原始报告 e2e-parent-mcp-05.json、e2e-candidate-mcp-06.json 尚在该目录保留未入Git；两份.log已提交。不要从worker外层cwd调用工具；只用这些绝对路径只读。\n短诊断：MCP等待期间同一shell/CLI前台存活、原dispatch已提交、native session/turn为空，释放后同一任务自行开始，diagnostic_mechanism=PASS；全报告按诊断模式exit2/INCOMPLETE。父版revision6bdc629da2c930ce201632a49bf5476b6b7ed7dc，与你的基线b7cee33c13c32b84ee07048a697d1b938a5d8116在整个source_tree产品输入范围git diff exit0（证据说明），原120秒触发后才释放；实际原生完成但failed保持，defect_reproduced=true，八项业务检查FAIL，exit1。候选固定4c93144df22d486a2d9bf3e948b3e7084723ae6e，exit0/PASS：working_reclaim=worker_working；submit/issue各一次；错session=relay_identity_mismatch；请求不重做；回执Stop重用结果；原生完成后idle且旧attempt reclaim成功。两次清理均PASS，正式后台95522及用户core42545/99586不变。driver与4c93144df之间git diff exit0。只使用本地Responses协议驱动，没有供应商模型能力结论。\n请将来源明确的45KB汇总及必要短诊断摘要原样复制进你自己的worker证据目录，注明由主控运行；不用复制两份重复的百万字节诊断日志。可读取原始JSON核对你关心的事实。更新最终中文交付报告：当前worker+reviewer范围、117项模块、父版75失败/不安全恢复32失败、相关回归和这次真实红绿，不拿旧worker-only报告背书。生产代码/两个测试目前无新修复需求，不要无理由改动或扩大测试；若你核对发现真实矛盾则先报告。README与地图仍由主控同步。按卡做最终design-integrity/behavioral证据自查，然后提交证据和报告，以本attempt首次显式submit最终SHA一次；queued不算接收。主控会再核对最终生产代码与已测4c93144df等价、完成条件和新只读astra xhigh审查。不要自行verify/integrate/push。",
+        "task_id": "a2a+T-258-1",
+        "attempt_id": "3e345806-0c27-4a77-887e-26b40b36834e",
+        "thread_id": "59ac4499-e9f9-436b-bcbd-30cbbb934291",
+        "turn_id": "01a1bbfb-3da3-7db3-bc9f-a4cf7d8cff27",
+        "number": 1,
+        "title": "T-258 a2：沙箱拒绝进程观察，请主控运行MCP启动等待短诊断",
+        "blocking": true,
+        "issue_id": "bb45c415-5957-463f-9036-39205dbe398c",
+        "controller_launch": "55d61e9f-3657-41c2-9827-8cfd5c04cb9b",
+        "message_id": "32a69d88-ea8b-44f8-b1b5-2d2c0e9616c4",
+        "bundle_id": "512c82da-f77c-45b6-8498-fb789f109216"
+      },
+      {
+        "id": "55bd68ac-612b-46db-ba02-3c8780457da7",
+        "schema": 1,
+        "kind": "disposition",
+        "from": "system",
+        "to": "worker:59ac4499-e9f9-436b-bcbd-30cbbb934291",
+        "reply_to": "bfdfaf94-60ec-4c66-adc3-54b10dac3490",
+        "refs": [
+          "task:a2a+T-258-1",
+          "attempt:3e345806-0c27-4a77-887e-26b40b36834e",
+          "thread:59ac4499-e9f9-436b-bcbd-30cbbb934291",
+          "turn:01a1bbfb-3da3-7db3-bc9f-a4cf7d8cff27",
+          "issue:bb45c415-5957-463f-9036-39205dbe398c",
+          "controller-launch:55d61e9f-3657-41c2-9827-8cfd5c04cb9b",
+          "role-request:94be9df4-1496-4c90-8a11-f3218398fa32",
+          "message:32a69d88-ea8b-44f8-b1b5-2d2c0e9616c4"
+        ],
+        "created_at": "2026-11-08T16:40:51.777Z",
+        "body": "",
+        "task_id": "a2a+T-258-1",
+        "attempt_id": "3e345806-0c27-4a77-887e-26b40b36834e",
+        "thread_id": "59ac4499-e9f9-436b-bcbd-30cbbb934291",
+        "turn_id": "01a1bbfb-3da3-7db3-bc9f-a4cf7d8cff27",
+        "number": 1,
+        "title": "T-258 a2：沙箱拒绝进程观察，请主控运行MCP启动等待短诊断",
+        "blocking": true,
+        "issue_id": "bb45c415-5957-463f-9036-39205dbe398c",
+        "controller_launch": "55d61e9f-3657-41c2-9827-8cfd5c04cb9b",
+        "message_id": "32a69d88-ea8b-44f8-b1b5-2d2c0e9616c4",
+        "bundle_id": "512c82da-f77c-45b6-8498-fb789f109216",
+        "action": "delivered"
+      },
+      {
+        "id": "f766dad7-fe95-4ba4-8bf9-de6f660bd46d",
+        "issue_id": "f766dad7-fe95-4ba4-8bf9-de6f660bd46d",
+        "schema": 1,
+        "kind": "issue",
+        "from": "system",
+        "to": "executor",
+        "reply_to": null,
+        "refs": [
+          "task:a2a+T-258-1",
+          "attempt:3e345806-0c27-4a77-887e-26b40b36834e",
+          "session:9303406a-af79-48d6-9397-0db0c921c29e"
+        ],
+        "created_at": "2026-11-08T16:47:18.750Z",
+        "body": "{\n  \"reason\": \"verification_cleanup_failed\",\n  \"details\": {\n    \"verification_id\": \"f16d6e26-8596-4d48-95ff-26faa4df79b1\",\n    \"result\": {\n      \"argv\": [\n        \"git\",\n        \"-C\",\n        \"/Users/luckye/Documents/Code/a2a\",\n        \"worktree\",\n        \"remove\",\n        \"/Users/luckye/Library/Application Support/a2a-orchestrator/worktrees/a2a/T-258-1-a2-verify-1\"\n      ],\n      \"cwd\": \"/Users/luckye/Documents/Code/a2a\",\n      \"stdout\": \"\",\n      \"stderr\": \"fatal: '/Users/luckye/Library/Application Support/a2a-orchestrator/worktrees/a2a/T-258-1-a2-verify-1' contains modified or untracked files, use --force to delete it\\n\",\n      \"exit\": 128,\n      \"returncode\": 128\n    }\n  }\n}",
+        "task_id": "a2a+T-258-1",
+        "attempt_id": "3e345806-0c27-4a77-887e-26b40b36834e",
+        "thread_id": "59ac4499-e9f9-436b-bcbd-30cbbb934291",
+        "turn_id": "01a1bc08-bd65-70a3-b661-bac26943fa02",
+        "number": 2,
+        "title": "worktree：verification_cleanup_failed",
+        "blocking": true
+      },
+      {
+        "id": "2c0ec4a7-8d00-4a47-be90-9ac585f7b898",
+        "schema": 1,
+        "kind": "issue",
+        "from": "system",
+        "to": "executor",
+        "reply_to": null,
+        "refs": [
+          "task:a2a+T-258-1",
+          "attempt:3e345806-0c27-4a77-887e-26b40b36834e"
+        ],
+        "created_at": "2026-11-08T16:54:07.793Z",
+        "body": "{\"review_id\":\"c2c3d84e-a1b9-4f98-a7e2-eeb64925f5df\",\"phase\":\"daemon_restart\",\"details\":{\"reason\":\"reviewer_not_owned_by_this_daemon\"},\"current\":true}",
+        "task_id": "a2a+T-258-1",
+        "attempt_id": "3e345806-0c27-4a77-887e-26b40b36834e",
+        "thread_id": "b07c091f-9a31-4d4c-865b-7f0668c12dfa",
+        "turn_id": null,
+        "number": 3,
+        "title": "审查运行状态无法确认，停止自动推进",
+        "blocking": true,
+        "issue_id": "2c0ec4a7-8d00-4a47-be90-9ac585f7b898"
+      },
+      {
+        "id": "905b589a-bda5-4bff-a98d-992449ad8711",
+        "schema": 1,
+        "kind": "issue",
+        "from": "worker:40f0efc7-813c-4b0a-ad2f-5b3cadf7096e",
+        "to": "executor",
+        "reply_to": null,
+        "refs": [
+          "task:a2a+T-258-1",
+          "attempt:7043f6b6-95a1-403d-a487-4587e2c02d62",
+          "thread:40f0efc7-813c-4b0a-ad2f-5b3cadf7096e",
+          "turn:01a1bdc9-8300-7c63-b37b-eb8cdee8bad3"
+        ],
+        "created_at": "2026-11-09T01:04:45.461Z",
+        "body": "本 attempt 7043f6b6、fence 4 已逐字节恢复任务卡三个文件。project_map.py status --root . 返回 exit 1：Problems 0，workbench/README.md 因 panes.ts 的未提交变更成为唯一 stale living doc。证据在 evidence/2026-11-08-batch34/T-258/worker/a4/map-precommit.json。README 与 .project-map 均不在 worker allow 范围，后者还明确冻结，因此本 worker 不修改。建议主控在本候选真实入口验证、独立审查与集成阶段同步 README/Verified 并复跑 status；此项不阻塞本卡最小恢复与显式 submit。",
+        "task_id": "a2a+T-258-1",
+        "attempt_id": "7043f6b6-95a1-403d-a487-4587e2c02d62",
+        "thread_id": "40f0efc7-813c-4b0a-ad2f-5b3cadf7096e",
+        "turn_id": "01a1bdc9-8300-7c63-b37b-eb8cdee8bad3",
+        "number": 1,
+        "title": "T-258 恢复后的 README stale 由主控接续",
+        "blocking": false,
+        "issue_id": "905b589a-bda5-4bff-a98d-992449ad8711"
+      },
+      {
+        "id": "36feb0c4-0e89-42d1-8320-f30d89ed3fbf",
+        "issue_id": "36feb0c4-0e89-42d1-8320-f30d89ed3fbf",
+        "schema": 1,
+        "kind": "issue",
+        "from": "system",
+        "to": "executor",
+        "reply_to": null,
+        "refs": [
+          "task:a2a+T-258-1",
+          "attempt:7043f6b6-95a1-403d-a487-4587e2c02d62",
+          "session:a5b9c655-b08c-4fda-84e2-9fbbcfca0280"
+        ],
+        "created_at": "2026-11-09T01:13:29.354Z",
+        "body": "{\n  \"reason\": \"verification_cleanup_failed\",\n  \"details\": {\n    \"verification_id\": \"617b4f51-4177-4dc0-809d-78d43c50d6b7\",\n    \"result\": {\n      \"argv\": [\n        \"git\",\n        \"-C\",\n        \"/Users/luckye/Documents/Code/a2a\",\n        \"worktree\",\n        \"remove\",\n        \"/Users/luckye/Library/Application Support/a2a-orchestrator/worktrees/a2a/T-258-1-a4-verify-1\"\n      ],\n      \"cwd\": \"/Users/luckye/Documents/Code/a2a\",\n      \"stdout\": \"\",\n      \"stderr\": \"fatal: '/Users/luckye/Library/Application Support/a2a-orchestrator/worktrees/a2a/T-258-1-a4-verify-1' contains modified or untracked files, use --force to delete it\\n\",\n      \"exit\": 128,\n      \"returncode\": 128\n    }\n  }\n}",
+        "task_id": "a2a+T-258-1",
+        "attempt_id": "7043f6b6-95a1-403d-a487-4587e2c02d62",
+        "thread_id": "40f0efc7-813c-4b0a-ad2f-5b3cadf7096e",
+        "turn_id": "01a1bdc9-8300-7c63-b37b-eb8cdee8bad3",
+        "number": 2,
+        "title": "worktree：verification_cleanup_failed",
+        "blocking": true
+      }
+    ],
+    "issues": [
+      {
+        "issue": {
+          "id": "3aa6ec63-859a-4bfd-8dc5-323d9a967839",
+          "schema": 1,
+          "kind": "issue",
+          "from": "worker:6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+          "to": "executor",
+          "reply_to": null,
+          "refs": [
+            "task:a2a+T-258-1",
+            "attempt:5248ccff-00a5-4262-9ce7-655b7615f704",
+            "thread:6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+            "turn:01a1bbd3-f19b-7362-9fd6-3e2d9557f047"
+          ],
+          "created_at": "2026-11-08T16:04:08.720Z",
+          "body": "T-258 worker已完成初版模块红绿（91项，父版72失败、候选全过）。真实入口预检在本attempt worktree运行，PermissionError: [Errno 1] Operation not permitted: '/bin/ps'，未启动后台/CLI，未绕过；完整输出 evidence/2026-11-08-batch34/T-258/worker/e2e-parent-sandbox-01.{json,log}。已准备 workbench/tests/test_t258_codex_late_start_e2e.py，请主控按本卡授权在沙箱外运行：cwd=/Users/luckye/Library/Application Support/a2a-orchestrator/worktrees/a2a/T-258-1-a1；前置：本worktree既有node_modules依赖可用，node26.5，codex交互CLI、私有hc缓存可用，最多一个探针且审查时不跑。红态命令 PYTHONDONTWRITEBYTECODE=1 python3 workbench/tests/test_t258_codex_late_start_e2e.py --revision 6bdc629da2c930ce201632a49bf5476b6b7ed7dc --summary evidence/2026-11-08-batch34/T-258/worker/e2e-parent-outside-01.json；绿态同命令去掉--revision并用新summary路径，最终提交后可指定该提交。探针只在隔离源码首次paste_written后SIGSTOP测试自己的Codex领导者，原120秒期限自然触发后SIGCONT；原始hook原样转交，不写rollout/DB，不启动Claude，无auth复制。业务断言：晚身份确实晚于deadline；工作中reclaim=worker_working；真实task_complete后submit/issue各受理一次；错误session请求=relay_identity_mismatch；回执Stop只读回旧结果；完成后可reclaim。未命中场景/原生未启动=INCOMPLETE，不能算红态。请通过真实issue答复提供来源明确的摘要/原始输出。我继续模块不变式与相关回归，不等待此探针才完成局部交付。",
+          "task_id": "a2a+T-258-1",
+          "attempt_id": "5248ccff-00a5-4262-9ce7-655b7615f704",
+          "thread_id": "6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+          "turn_id": "01a1bbd3-f19b-7362-9fd6-3e2d9557f047",
+          "number": 1,
+          "title": "T-258真实CLI探针被沙箱拒绝，请主控运行已备脚本",
+          "blocking": false,
+          "issue_id": "3aa6ec63-859a-4bfd-8dc5-323d9a967839",
+          "controller_launch": "55d61e9f-3657-41c2-9827-8cfd5c04cb9b"
+        },
+        "state": "主控已答",
+        "answer": {
+          "id": "2c53f9f3-e519-43d8-8235-259ba9b4f1e1",
+          "schema": 1,
+          "kind": "answer",
+          "from": "executor",
+          "to": "worker:6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+          "reply_to": "3aa6ec63-859a-4bfd-8dc5-323d9a967839",
+          "refs": [
+            "task:a2a+T-258-1",
+            "attempt:5248ccff-00a5-4262-9ce7-655b7615f704",
+            "thread:6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+            "turn:01a1bbd3-f19b-7362-9fd6-3e2d9557f047",
+            "issue:3aa6ec63-859a-4bfd-8dc5-323d9a967839",
+            "controller-launch:55d61e9f-3657-41c2-9827-8cfd5c04cb9b",
+            "role-request:94be9df4-1496-4c90-8a11-f3218398fa32",
+            "message:04664cfd-2dc9-4dc4-84f0-833306f9e5df"
+          ],
+          "created_at": "2026-11-08T16:06:11.710Z",
+          "body": "主控已在沙箱外运行父版探针，结果不是红态，而是 INCOMPLETE。完整文本已提交主仓库 2ee4883d3，绝对目录 /Users/luckye/Documents/Code/a2a/evidence/2026-11-08-batch34/T-258/controller/：e2e-parent-01.json/.log、e2e-parent-01-assessment.json、foreign-command-parser-probe.json。暂停实际自有 leader 24107 后，等待140秒未观察到 native_session_unbound；压缩timeline只保留派发/paste/turn_submitted，缺暂停后的完整pane_status和其他失败类型，所以原因仍未知。自有后台/core/fixture清理成功，正式后台95522及用户core未动。请先修探针诊断：保存暂停前后、等待超时前的真实pane_status和未筛掉的失败事件（不含凭据/私有推理），核对SIGSTOP是否改变shell job control/身份；不要盲重跑，也不要延长/缩短生产deadline或直接注入failed。单独已复现一个探针输入缺陷：status --session wrong-session 会被CLI参数校验以exit2 invalid command arguments拒绝，不会产生第三个relay文件。应使用真实CLI支持session参数的请求制造失配（例如合法submit形状但错误session），保持身份拒绝/不重复执行的断言，不能删除负例。修好后通过新issue给主控新的精确命令，主控再跑固定父版和候选。当前候选8d54f436已接收，但尚不verify或集成。另请核对同一超时分支在reviewer上的可达性：生产deadline同时覆盖worker和reviewer，而新增恢复限定worker；当前卡/票未把reviewer列为不做，不能仅因两次现场都是worker便断言无需处理。先做最小可证伪检查并给出真实结论；若正确修复需要卡外生产文件，issue说明，不自行扩范围或权限。README/living-doc由主控负责同步，你不改卡外文档；你的自查不替代独立审查。所有exec外层cwd保持自己的worktree；主仓库新证据只用绝对路径只读。",
+          "task_id": "a2a+T-258-1",
+          "attempt_id": "5248ccff-00a5-4262-9ce7-655b7615f704",
+          "thread_id": "6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+          "turn_id": "01a1bbd3-f19b-7362-9fd6-3e2d9557f047",
+          "number": 1,
+          "title": "T-258真实CLI探针被沙箱拒绝，请主控运行已备脚本",
+          "blocking": false,
+          "issue_id": "3aa6ec63-859a-4bfd-8dc5-323d9a967839",
+          "controller_launch": "55d61e9f-3657-41c2-9827-8cfd5c04cb9b",
+          "message_id": "04664cfd-2dc9-4dc4-84f0-833306f9e5df",
+          "bundle_id": "f64b77e7-dbca-4baf-81e2-63a10a310bde"
+        },
+        "disposition": {
+          "id": "e90c80ed-271a-4476-9136-63f6480e93c9",
+          "schema": 1,
+          "kind": "disposition",
+          "from": "system",
+          "to": "worker:6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+          "reply_to": "2c53f9f3-e519-43d8-8235-259ba9b4f1e1",
+          "refs": [
+            "task:a2a+T-258-1",
+            "attempt:5248ccff-00a5-4262-9ce7-655b7615f704",
+            "thread:6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+            "turn:01a1bbd3-f19b-7362-9fd6-3e2d9557f047",
+            "issue:3aa6ec63-859a-4bfd-8dc5-323d9a967839",
+            "controller-launch:55d61e9f-3657-41c2-9827-8cfd5c04cb9b",
+            "role-request:94be9df4-1496-4c90-8a11-f3218398fa32",
+            "message:04664cfd-2dc9-4dc4-84f0-833306f9e5df"
+          ],
+          "created_at": "2026-11-08T16:06:12.024Z",
+          "body": "",
+          "task_id": "a2a+T-258-1",
+          "attempt_id": "5248ccff-00a5-4262-9ce7-655b7615f704",
+          "thread_id": "6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+          "turn_id": "01a1bbd3-f19b-7362-9fd6-3e2d9557f047",
+          "number": 1,
+          "title": "T-258真实CLI探针被沙箱拒绝，请主控运行已备脚本",
+          "blocking": false,
+          "issue_id": "3aa6ec63-859a-4bfd-8dc5-323d9a967839",
+          "controller_launch": "55d61e9f-3657-41c2-9827-8cfd5c04cb9b",
+          "message_id": "04664cfd-2dc9-4dc4-84f0-833306f9e5df",
+          "bundle_id": "f64b77e7-dbca-4baf-81e2-63a10a310bde",
+          "action": "delivered"
+        }
+      },
+      {
+        "issue": {
+          "id": "61b1dff8-0e86-4571-be89-5a5d152081c2",
+          "schema": 1,
+          "kind": "issue",
+          "from": "worker:6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+          "to": "executor",
+          "reply_to": null,
+          "refs": [
+            "task:a2a+T-258-1",
+            "attempt:5248ccff-00a5-4262-9ce7-655b7615f704",
+            "thread:6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+            "turn:01a1bbd3-f19b-7362-9fd6-3e2d9557f047"
+          ],
+          "created_at": "2026-11-08T16:04:09.135Z",
+          "body": "本候选只改panes.ts；project_map.py status报告Problems 0、Stale living docs 1：workbench/README.md covers panes.ts，当前为uncommitted changes to covered files without a doc edit。README与.project-map不在本卡allow，不能自行编辑。建议主控在集成前同步README运行时身份段：Codex worker仅在原始派发的合法UPS、当前attempt/fence/session/spec、根rollout及前台身份均核对后恢复native_session_unbound；扫描本身不恢复，不清其他failure/不可信hook，不重放输入。受管reviewer不在此新增恢复路径（现有边界不变）；本票两次故障角色均worker。需随后更新地图Verified并重跑status。模块最终104项全过，原版73失败、31通过；去掉恢复证明检查的变异21失败。真实入口红绿及独立审查仍INCOMPLETE，按上一个issue交主控运行。",
+          "task_id": "a2a+T-258-1",
+          "attempt_id": "5248ccff-00a5-4262-9ce7-655b7615f704",
+          "thread_id": "6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+          "turn_id": "01a1bbd3-f19b-7362-9fd6-3e2d9557f047",
+          "number": 2,
+          "title": "T-258卡外living doc需主控同步",
+          "blocking": false,
+          "issue_id": "61b1dff8-0e86-4571-be89-5a5d152081c2",
+          "controller_launch": "55d61e9f-3657-41c2-9827-8cfd5c04cb9b"
+        },
+        "state": "可能已随修订失效",
+        "superseded_by_revision": {
+          "attempt": "5248ccff-00a5-4262-9ce7-655b7615f704",
+          "reason": "spec revised"
+        }
+      },
+      {
+        "issue": {
+          "id": "f82fdfe2-35a2-4f61-8aea-a6a0773bb0d3",
+          "schema": 1,
+          "kind": "issue",
+          "from": "worker:6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+          "to": "executor",
+          "reply_to": null,
+          "refs": [
+            "task:a2a+T-258-1",
+            "attempt:5248ccff-00a5-4262-9ce7-655b7615f704",
+            "thread:6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+            "turn:01a1bbe9-016b-7350-9a3a-a571c1447c69"
+          ],
+          "created_at": "2026-11-08T16:24:10.211Z",
+          "body": "已按主控#73完成并提交本轮修订，完整候选：7df553913fb2e8f2b9f0f096aa9c9b59d63f8135（父候选8d54f436ae758ddfd3f30a28d64e060f0bd7bed8）；worktree干净，额外目录改动无。报告 evidence/2026-11-08-batch34/T-258/worker/RESULTS-02.md。\n事实：reviewer同样经过首次输入120秒deadline；先写测试后，旧8d54在合法reviewer的scan/UPS与UPS/scan两项均late_start_unverified。最小修复仍只在panes.ts，核对当前review、原worker attempt、verification/candidate/card、独立session/thread/workspace/launch与runtime，再恢复同一启动失败。当前117/117 PASS，旧8d54为115过2失败，不安全恢复mutant为85过32失败，T257当前104/104 PASS。中间错误限定拒绝码和扫描临时夹具的异常输出均保留并解释，未冒充产品缺陷。\n探针：新增暂停前后/每5秒/超时前/清理前真实pane_status、pane_process_info、leader/shell的PID/PPID/PGID/TPGID/STAT/comm及所有事件类别（去除凭据/正文/私有推理）。保留生产deadline。新增--diagnose-pause仅观察5秒、始终INCOMPLETE，用来先核对SIGSTOP是否破坏job control/身份；本轮未再启动真实CLI。foreign改成完整合法submit形状但错误session；真实gate CLI已证明原status exit2不落盘，新submit exit0 queued且delivered=false并落盘。relay身份拒绝和去重断言保留，尚待真实入口验证。\n请先在沙箱外运行下面诊断，外层cwd务必是 /Users/luckye/Library/Application Support/a2a-orchestrator/worktrees/a2a/T-258-1-a1；先正常准备已有workbench/node_modules（本轮临时只读链接已移除）、Node26.5、Codex交互CLI与私有hc。单次一个探针、审查期间不跑，不复制auth、不改全局配置。主控证据目录已存在，每次用新summary；若路径已存在换新后缀。\nPYTHONDONTWRITEBYTECODE=1 python3 workbench/tests/test_t258_codex_late_start_e2e.py --revision 6bdc629da2c930ce201632a49bf5476b6b7ed7dc --diagnose-pause --summary /Users/luckye/Documents/Code/a2a/evidence/2026-11-08-batch34/T-258/controller/e2e-parent-pause-02.json\n诊断exit2/INCOMPLETE为模式预期。若观察证明暂停破坏前提，停止该方法并回传事实，不能盲重跑。只有诊断支持可用shell及原始身份持续存在，才按同一cwd依次运行：\nPYTHONDONTWRITEBYTECODE=1 python3 workbench/tests/test_t258_codex_late_start_e2e.py --revision 6bdc629da2c930ce201632a49bf5476b6b7ed7dc --summary /Users/luckye/Documents/Code/a2a/evidence/2026-11-08-batch34/T-258/controller/e2e-parent-02.json\nPYTHONDONTWRITEBYTECODE=1 python3 workbench/tests/test_t258_codex_late_start_e2e.py --revision 7df553913fb2e8f2b9f0f096aa9c9b59d63f8135 --summary /Users/luckye/Documents/Code/a2a/evidence/2026-11-08-batch34/T-258/controller/e2e-candidate-02.json\n真实父版红态、候选绿态、真实工作中worker_working/完成后reclaim及独立审查仍INCOMPLETE。README由主控处理，status仍1项stale。异常自查：counterfactual.py的except仅打印保留夹具路径后raise，属运行器诊断；新增清理前诊断异常记diagnostic_errors且保持INCOMPLETE，不吞成PASS。\n另请核对已有门禁repair上下文。core.ts submit要求当前turn匹配，且替换已接收candidate须有效repair；缺少时会stale_turn/candidate_conflict。旧8d54已接收，本轮新commit尚未submit。我无法从issue答复确认repair已经建立；请主控按既有门禁建立或确认有效repair，再答复本会话，我将显式submit新SHA一次。不改卡、不自行回收/重派或写gate状态。此blocking针对需主控提供真实诊断和候选替换上下文，非申请新权限。",
+          "task_id": "a2a+T-258-1",
+          "attempt_id": "5248ccff-00a5-4262-9ce7-655b7615f704",
+          "thread_id": "6f71b99c-cf2b-450b-8fc1-25c8c758d9ab",
+          "turn_id": "01a1bbe9-016b-7350-9a3a-a571c1447c69",
+          "number": 3,
+          "title": "T258探针诊断与reviewer修订已提交，请先诊断并核对repair上下文",
+          "blocking": true,
+          "issue_id": "f82fdfe2-35a2-4f61-8aea-a6a0773bb0d3",
+          "controller_launch": "55d61e9f-3657-41c2-9827-8cfd5c04cb9b"
+        },
+        "state": "可能已随修订失效",
+        "superseded_by_revision": {
+          "attempt": "5248ccff-00a5-4262-9ce7-655b7615f704",
+          "reason": "spec revised"
+        }
+      },
+      {
+        "issue": {
+          "id": "bb45c415-5957-463f-9036-39205dbe398c",
+          "schema": 1,
+          "kind": "issue",
+          "from": "worker:59ac4499-e9f9-436b-bcbd-30cbbb934291",
+          "to": "executor",
+          "reply_to": null,
+          "refs": [
+            "task:a2a+T-258-1",
+            "attempt:3e345806-0c27-4a77-887e-26b40b36834e",
+            "thread:59ac4499-e9f9-436b-bcbd-30cbbb934291",
+            "turn:01a1bbfb-3da3-7db3-bc9f-a4cf7d8cff27"
+          ],
+          "created_at": "2026-11-08T16:35:41.213Z",
+          "body": "BLOCKED：新 attempt 已恢复卡内旧修订并以当前身份提交检查点 4c93144df22d486a2d9bf3e948b3e7084723ae6e，工作树干净，未 submit。当前模块117/117 PASS；同一测试对本轮基线b7cee33c失败75项；无守卫变异失败32项；T257的104项和原生来源13项PASS。完整记录：evidence/2026-11-08-batch34/T-258/worker/RESULTS-03.md。\n新e2e已删除SIGSTOP和paste_written注入，改为隔离CODEX_HOME的合法必需MCP initialize等待；仅保留hook时刻观察。MCP stdio协议烟测通过，但真实CLI时序未知，不能称方案PASS。短诊断应先证明等待中CLI/shell仍前台存活、原turn_submitted存在、native session/turn未建立，释放后原任务只开始一次。若已有身份或进程异常，必须INCOMPLETE，不接着跑完整120秒。\n本沙箱尝试短诊断，在/bin/ps预检抛PermissionError: [Errno 1] Operation not permitted；见a2-startup-sandbox-01.json/.log。没有启动后台/core/Codex探针，也没有绕过权限。请按本卡授权在沙箱外只运行下一条短诊断，并将来源明确的summary、stdout/stderr、退出码和清理结果通过本issue答复回传。\n外层cwd必须是 /Users/luckye/Library/Application Support/a2a-orchestrator/worktrees/a2a/T-258-1-a2 。前置：现有稳定依赖 /Users/luckye/Documents/Code/a2a/workbench/node_modules 和主控持有hc缓存 /private/tmp/t258-hc-cache-s8lk5bzy 可读；一次仅一个真实Codex探针，审查期间不跑。脚本新增必需--dependencies参数，复制源直接链接其resolve后的稳定目录，不依赖worker临时链接；本轮临时链接已删除，既有依赖和主控缓存均未改。\n精确命令：\nENCHANTED_HC_CACHE_DIR=/private/tmp/t258-hc-cache-s8lk5bzy PYTHONDONTWRITEBYTECODE=1 python3 workbench/tests/test_t258_codex_late_start_e2e.py --revision b7cee33c13c32b84ee07048a697d1b938a5d8116 --dependencies /Users/luckye/Documents/Code/a2a/workbench/node_modules --diagnose-startup --summary /Users/luckye/Documents/Code/a2a/evidence/2026-11-08-batch34/T-258/controller/mcp-startup-diagnostic-01.json\nsummary已存在则改新名。诊断exit2是模式本身预期，只有diagnostic_mechanism=PASS且证据符合上述前提才可继续原120秒父版/候选红绿；本次不请求盲跑完整模式。收到诊断结果前本worker等待，不交付。\n另：project_map status提示workbench/README.md stale，按卡由主控承担README/地图。额外目录改动：无。旧RESULTS.md/RESULTS-02.md明确在03报告中标为历史，不冒用旧结论。",
+          "task_id": "a2a+T-258-1",
+          "attempt_id": "3e345806-0c27-4a77-887e-26b40b36834e",
+          "thread_id": "59ac4499-e9f9-436b-bcbd-30cbbb934291",
+          "turn_id": "01a1bbfb-3da3-7db3-bc9f-a4cf7d8cff27",
+          "number": 1,
+          "title": "T-258 a2：沙箱拒绝进程观察，请主控运行MCP启动等待短诊断",
+          "blocking": true,
+          "issue_id": "bb45c415-5957-463f-9036-39205dbe398c",
+          "controller_launch": "55d61e9f-3657-41c2-9827-8cfd5c04cb9b"
+        },
+        "state": "主控已答",
+        "answer": {
+          "id": "bfdfaf94-60ec-4c66-adc3-54b10dac3490",
+          "schema": 1,
+          "kind": "answer",
+          "from": "executor",
+          "to": "worker:59ac4499-e9f9-436b-bcbd-30cbbb934291",
+          "reply_to": "bb45c415-5957-463f-9036-39205dbe398c",
+          "refs": [
+            "task:a2a+T-258-1",
+            "attempt:3e345806-0c27-4a77-887e-26b40b36834e",
+            "thread:59ac4499-e9f9-436b-bcbd-30cbbb934291",
+            "turn:01a1bbfb-3da3-7db3-bc9f-a4cf7d8cff27",
+            "issue:bb45c415-5957-463f-9036-39205dbe398c",
+            "controller-launch:55d61e9f-3657-41c2-9827-8cfd5c04cb9b",
+            "role-request:94be9df4-1496-4c90-8a11-f3218398fa32",
+            "message:32a69d88-ea8b-44f8-b1b5-2d2c0e9616c4"
+          ],
+          "created_at": "2026-11-08T16:40:51.457Z",
+          "body": "主控已按本卡授权在沙箱外完成短诊断、父版红态和候选绿态。根目录证据已提交 main 7d7dd612c（含之前a8f77bca9诊断），绝对路径 /Users/luckye/Documents/Code/a2a/evidence/2026-11-08-batch34/T-258/controller/。先读取 e2e-mcp-results-01.json（45KB，完整身份/命令/退出码、时序、八项业务断言、拒绝码、回收和清理事实）及 mcp-diagnostic-04-assessment.json。原始报告 e2e-parent-mcp-05.json、e2e-candidate-mcp-06.json 尚在该目录保留未入Git；两份.log已提交。不要从worker外层cwd调用工具；只用这些绝对路径只读。\n短诊断：MCP等待期间同一shell/CLI前台存活、原dispatch已提交、native session/turn为空，释放后同一任务自行开始，diagnostic_mechanism=PASS；全报告按诊断模式exit2/INCOMPLETE。父版revision6bdc629da2c930ce201632a49bf5476b6b7ed7dc，与你的基线b7cee33c13c32b84ee07048a697d1b938a5d8116在整个source_tree产品输入范围git diff exit0（证据说明），原120秒触发后才释放；实际原生完成但failed保持，defect_reproduced=true，八项业务检查FAIL，exit1。候选固定4c93144df22d486a2d9bf3e948b3e7084723ae6e，exit0/PASS：working_reclaim=worker_working；submit/issue各一次；错session=relay_identity_mismatch；请求不重做；回执Stop重用结果；原生完成后idle且旧attempt reclaim成功。两次清理均PASS，正式后台95522及用户core42545/99586不变。driver与4c93144df之间git diff exit0。只使用本地Responses协议驱动，没有供应商模型能力结论。\n请将来源明确的45KB汇总及必要短诊断摘要原样复制进你自己的worker证据目录，注明由主控运行；不用复制两份重复的百万字节诊断日志。可读取原始JSON核对你关心的事实。更新最终中文交付报告：当前worker+reviewer范围、117项模块、父版75失败/不安全恢复32失败、相关回归和这次真实红绿，不拿旧worker-only报告背书。生产代码/两个测试目前无新修复需求，不要无理由改动或扩大测试；若你核对发现真实矛盾则先报告。README与地图仍由主控同步。按卡做最终design-integrity/behavioral证据自查，然后提交证据和报告，以本attempt首次显式submit最终SHA一次；queued不算接收。主控会再核对最终生产代码与已测4c93144df等价、完成条件和新只读astra xhigh审查。不要自行verify/integrate/push。",
+          "task_id": "a2a+T-258-1",
+          "attempt_id": "3e345806-0c27-4a77-887e-26b40b36834e",
+          "thread_id": "59ac4499-e9f9-436b-bcbd-30cbbb934291",
+          "turn_id": "01a1bbfb-3da3-7db3-bc9f-a4cf7d8cff27",
+          "number": 1,
+          "title": "T-258 a2：沙箱拒绝进程观察，请主控运行MCP启动等待短诊断",
+          "blocking": true,
+          "issue_id": "bb45c415-5957-463f-9036-39205dbe398c",
+          "controller_launch": "55d61e9f-3657-41c2-9827-8cfd5c04cb9b",
+          "message_id": "32a69d88-ea8b-44f8-b1b5-2d2c0e9616c4",
+          "bundle_id": "512c82da-f77c-45b6-8498-fb789f109216"
+        },
+        "disposition": {
+          "id": "55bd68ac-612b-46db-ba02-3c8780457da7",
+          "schema": 1,
+          "kind": "disposition",
+          "from": "system",
+          "to": "worker:59ac4499-e9f9-436b-bcbd-30cbbb934291",
+          "reply_to": "bfdfaf94-60ec-4c66-adc3-54b10dac3490",
+          "refs": [
+            "task:a2a+T-258-1",
+            "attempt:3e345806-0c27-4a77-887e-26b40b36834e",
+            "thread:59ac4499-e9f9-436b-bcbd-30cbbb934291",
+            "turn:01a1bbfb-3da3-7db3-bc9f-a4cf7d8cff27",
+            "issue:bb45c415-5957-463f-9036-39205dbe398c",
+            "controller-launch:55d61e9f-3657-41c2-9827-8cfd5c04cb9b",
+            "role-request:94be9df4-1496-4c90-8a11-f3218398fa32",
+            "message:32a69d88-ea8b-44f8-b1b5-2d2c0e9616c4"
+          ],
+          "created_at": "2026-11-08T16:40:51.777Z",
+          "body": "",
+          "task_id": "a2a+T-258-1",
+          "attempt_id": "3e345806-0c27-4a77-887e-26b40b36834e",
+          "thread_id": "59ac4499-e9f9-436b-bcbd-30cbbb934291",
+          "turn_id": "01a1bbfb-3da3-7db3-bc9f-a4cf7d8cff27",
+          "number": 1,
+          "title": "T-258 a2：沙箱拒绝进程观察，请主控运行MCP启动等待短诊断",
+          "blocking": true,
+          "issue_id": "bb45c415-5957-463f-9036-39205dbe398c",
+          "controller_launch": "55d61e9f-3657-41c2-9827-8cfd5c04cb9b",
+          "message_id": "32a69d88-ea8b-44f8-b1b5-2d2c0e9616c4",
+          "bundle_id": "512c82da-f77c-45b6-8498-fb789f109216",
+          "action": "delivered"
+        }
+      },
+      {
+        "issue": {
+          "id": "f766dad7-fe95-4ba4-8bf9-de6f660bd46d",
+          "issue_id": "f766dad7-fe95-4ba4-8bf9-de6f660bd46d",
+          "schema": 1,
+          "kind": "issue",
+          "from": "system",
+          "to": "executor",
+          "reply_to": null,
+          "refs": [
+            "task:a2a+T-258-1",
+            "attempt:3e345806-0c27-4a77-887e-26b40b36834e",
+            "session:9303406a-af79-48d6-9397-0db0c921c29e"
+          ],
+          "created_at": "2026-11-08T16:47:18.750Z",
+          "body": "{\n  \"reason\": \"verification_cleanup_failed\",\n  \"details\": {\n    \"verification_id\": \"f16d6e26-8596-4d48-95ff-26faa4df79b1\",\n    \"result\": {\n      \"argv\": [\n        \"git\",\n        \"-C\",\n        \"/Users/luckye/Documents/Code/a2a\",\n        \"worktree\",\n        \"remove\",\n        \"/Users/luckye/Library/Application Support/a2a-orchestrator/worktrees/a2a/T-258-1-a2-verify-1\"\n      ],\n      \"cwd\": \"/Users/luckye/Documents/Code/a2a\",\n      \"stdout\": \"\",\n      \"stderr\": \"fatal: '/Users/luckye/Library/Application Support/a2a-orchestrator/worktrees/a2a/T-258-1-a2-verify-1' contains modified or untracked files, use --force to delete it\\n\",\n      \"exit\": 128,\n      \"returncode\": 128\n    }\n  }\n}",
+          "task_id": "a2a+T-258-1",
+          "attempt_id": "3e345806-0c27-4a77-887e-26b40b36834e",
+          "thread_id": "59ac4499-e9f9-436b-bcbd-30cbbb934291",
+          "turn_id": "01a1bc08-bd65-70a3-b661-bac26943fa02",
+          "number": 2,
+          "title": "worktree：verification_cleanup_failed",
+          "blocking": true
+        },
+        "state": "等你决定"
+      },
+      {
+        "issue": {
+          "id": "2c0ec4a7-8d00-4a47-be90-9ac585f7b898",
+          "schema": 1,
+          "kind": "issue",
+          "from": "system",
+          "to": "executor",
+          "reply_to": null,
+          "refs": [
+            "task:a2a+T-258-1",
+            "attempt:3e345806-0c27-4a77-887e-26b40b36834e"
+          ],
+          "created_at": "2026-11-08T16:54:07.793Z",
+          "body": "{\"review_id\":\"c2c3d84e-a1b9-4f98-a7e2-eeb64925f5df\",\"phase\":\"daemon_restart\",\"details\":{\"reason\":\"reviewer_not_owned_by_this_daemon\"},\"current\":true}",
+          "task_id": "a2a+T-258-1",
+          "attempt_id": "3e345806-0c27-4a77-887e-26b40b36834e",
+          "thread_id": "b07c091f-9a31-4d4c-865b-7f0668c12dfa",
+          "turn_id": null,
+          "number": 3,
+          "title": "审查运行状态无法确认，停止自动推进",
+          "blocking": true,
+          "issue_id": "2c0ec4a7-8d00-4a47-be90-9ac585f7b898"
+        },
+        "state": "等你决定"
+      },
+      {
+        "issue": {
+          "id": "905b589a-bda5-4bff-a98d-992449ad8711",
+          "schema": 1,
+          "kind": "issue",
+          "from": "worker:40f0efc7-813c-4b0a-ad2f-5b3cadf7096e",
+          "to": "executor",
+          "reply_to": null,
+          "refs": [
+            "task:a2a+T-258-1",
+            "attempt:7043f6b6-95a1-403d-a487-4587e2c02d62",
+            "thread:40f0efc7-813c-4b0a-ad2f-5b3cadf7096e",
+            "turn:01a1bdc9-8300-7c63-b37b-eb8cdee8bad3"
+          ],
+          "created_at": "2026-11-09T01:04:45.461Z",
+          "body": "本 attempt 7043f6b6、fence 4 已逐字节恢复任务卡三个文件。project_map.py status --root . 返回 exit 1：Problems 0，workbench/README.md 因 panes.ts 的未提交变更成为唯一 stale living doc。证据在 evidence/2026-11-08-batch34/T-258/worker/a4/map-precommit.json。README 与 .project-map 均不在 worker allow 范围，后者还明确冻结，因此本 worker 不修改。建议主控在本候选真实入口验证、独立审查与集成阶段同步 README/Verified 并复跑 status；此项不阻塞本卡最小恢复与显式 submit。",
+          "task_id": "a2a+T-258-1",
+          "attempt_id": "7043f6b6-95a1-403d-a487-4587e2c02d62",
+          "thread_id": "40f0efc7-813c-4b0a-ad2f-5b3cadf7096e",
+          "turn_id": "01a1bdc9-8300-7c63-b37b-eb8cdee8bad3",
+          "number": 1,
+          "title": "T-258 恢复后的 README stale 由主控接续",
+          "blocking": false,
+          "issue_id": "905b589a-bda5-4bff-a98d-992449ad8711"
+        },
+        "state": "待判断"
+      },
+      {
+        "issue": {
+          "id": "36feb0c4-0e89-42d1-8320-f30d89ed3fbf",
+          "issue_id": "36feb0c4-0e89-42d1-8320-f30d89ed3fbf",
+          "schema": 1,
+          "kind": "issue",
+          "from": "system",
+          "to": "executor",
+          "reply_to": null,
+          "refs": [
+            "task:a2a+T-258-1",
+            "attempt:7043f6b6-95a1-403d-a487-4587e2c02d62",
+            "session:a5b9c655-b08c-4fda-84e2-9fbbcfca0280"
+          ],
+          "created_at": "2026-11-09T01:13:29.354Z",
+          "body": "{\n  \"reason\": \"verification_cleanup_failed\",\n  \"details\": {\n    \"verification_id\": \"617b4f51-4177-4dc0-809d-78d43c50d6b7\",\n    \"result\": {\n      \"argv\": [\n        \"git\",\n        \"-C\",\n        \"/Users/luckye/Documents/Code/a2a\",\n        \"worktree\",\n        \"remove\",\n        \"/Users/luckye/Library/Application Support/a2a-orchestrator/worktrees/a2a/T-258-1-a4-verify-1\"\n      ],\n      \"cwd\": \"/Users/luckye/Documents/Code/a2a\",\n      \"stdout\": \"\",\n      \"stderr\": \"fatal: '/Users/luckye/Library/Application Support/a2a-orchestrator/worktrees/a2a/T-258-1-a4-verify-1' contains modified or untracked files, use --force to delete it\\n\",\n      \"exit\": 128,\n      \"returncode\": 128\n    }\n  }\n}",
+          "task_id": "a2a+T-258-1",
+          "attempt_id": "7043f6b6-95a1-403d-a487-4587e2c02d62",
+          "thread_id": "40f0efc7-813c-4b0a-ad2f-5b3cadf7096e",
+          "turn_id": "01a1bdc9-8300-7c63-b37b-eb8cdee8bad3",
+          "number": 2,
+          "title": "worktree：verification_cleanup_failed",
+          "blocking": true
+        },
+        "state": "待判断"
+      }
+    ],
+    "user_inputs": [],
+    "user_input_observer": {
+      "state": "healthy",
+      "updated_at": "2026-11-09T00:40:41.924Z"
+    }
+  },
+  "stderr": ""
+}
