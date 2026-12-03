@@ -44,7 +44,7 @@
     // ---------- 预设数据（全部虚构） ----------
     // 出厂默认与 workbench/src/executionSettings.ts 的 factoryExecution 相同。
     const executionLabels = { worker: 'Worker', reviewer: '审查员', monitor: '监视器', ideation: '构思主控', executor: '执行主控' };
-    const codexFactory = { model: 'gpt-6.1-sol', effort: 'high', fast: false }, claudeFactory = { model: 'claude-haiku-5-5', effort: 'low', fast: false };
+    const codexFactory = { model: 'gpt-6.2-sol', effort: 'high', fast: false }, claudeFactory = { model: 'claude-haiku-5-5', effort: 'low', fast: false };
     const initialData = () => ({
       execution: { worker: { ...codexFactory }, reviewer: { ...codexFactory }, monitor: { ...codexFactory }, ideation: { ...claudeFactory }, executor: { ...claudeFactory } },
       projects: [
@@ -104,25 +104,25 @@
       ],
       // 指标（MetricsPage.tsx）：与上面的任务和会话对得上。
       metrics: {
-        byModel: [['claude-haiku-5-5', '项目级', 2, 41], ['gpt-6.1-sol', '前端界面', 1, 14], ['unknown', '前端界面', 1, 3], ['gpt-6.1-sol', '后端逻辑', 2, 29],
-          ['gpt-6.1-sol', '重构', 1, 4], ['gpt-6.1-sol', '缺陷修复', 1, 9]],
+        byModel: [['claude-haiku-5-5', '项目级', 2, 41], ['gpt-6.2-sol', '前端界面', 1, 14], ['unknown', '前端界面', 1, 3], ['gpt-6.2-sol', '后端逻辑', 2, 29],
+          ['gpt-6.2-sol', '重构', 1, 4], ['gpt-6.2-sol', '缺陷修复', 1, 9]],
         sessions: [['项目级', '构思主控', 'claude', 'claude-haiku-5-5', 'low', 26], ['项目级', '执行主控', 'claude', 'claude-haiku-5-5', 'low', 15],
-          ['T-12', 'worker', 'codex', 'gpt-6.1-sol', 'high', 14], ['T-12', '监视器', 'codex', 'unknown', 'unknown', 3], ['T-11', 'worker', 'codex', 'gpt-6.1-sol', 'high', 21],
-          ['T-11', '审查员', 'codex', 'gpt-6.1-sol', 'high', 8], ['T-14', 'worker', 'codex', 'gpt-6.1-sol', 'high', 4], ['T-09', 'worker', 'codex', 'gpt-6.1-sol', 'high', 9]],
+          ['T-12', 'worker', 'codex', 'gpt-6.2-sol', 'high', 14], ['T-12', '监视器', 'codex', 'unknown', 'unknown', 3], ['T-11', 'worker', 'codex', 'gpt-6.2-sol', 'high', 21],
+          ['T-11', '审查员', 'codex', 'gpt-6.2-sol', 'high', 8], ['T-14', 'worker', 'codex', 'gpt-6.2-sol', 'high', 4], ['T-09', 'worker', 'codex', 'gpt-6.2-sol', 'high', 9]],
         firstTime: { integrated: 1, firstTime: 0, rejections: [['路径边界', 1], ['完成条件', 1], ['独立审查', 1]] },
         attention: [['T-09', '缺陷修复', 1, 0, 1, 0]],
-        scores: [['codex', 'gpt-6.1-sol', 'high', '缺陷修复', 1, '通过 1', 3, 2]],
+        scores: [['codex', 'gpt-6.2-sol', 'high', '缺陷修复', 1, '通过 1', 3, 2]],
       },
       // Reflect（ReflectPage.tsx）：历来启动过的主控和它们下面的会话，已结束的也在。
       reflect: [
         { id: 'r-old', parent: null, role: '构思主控', where: '项目终端', run: 'claude · claude-haiku-5-5 · low', time: '10/22 14:03 – 10/22 18:40', state: '已结束' },
         { id: 'r-41c7', parent: null, role: '构思主控', where: '项目终端', run: 'claude · claude-haiku-5-5 · low', time: '10/23 09:05', state: '运行中' },
         { id: 'r-8e02', parent: 'r-41c7', role: '执行主控', where: '项目终端', run: 'claude · claude-haiku-5-5 · low', time: '10/23 09:31', state: '运行中' },
-        { id: 'r-0b9d', parent: 'r-8e02', role: 'worker', where: 'T-09', run: 'codex · gpt-6.1-sol · high', time: '10/22 15:10 – 10/22 16:52', state: '已结束',
+        { id: 'r-0b9d', parent: 'r-8e02', role: 'worker', where: 'T-09', run: 'codex · gpt-6.2-sol · high', time: '10/22 15:10 – 10/22 16:52', state: '已结束',
           score: { result: '通过', boundary: [3, ''], taste: [2, '改动集中，但复制了一段转义逻辑'] } },
-        { id: 'r-2a6e', parent: 'r-8e02', role: 'worker', where: 'T-11', run: 'codex · gpt-6.1-sol · high', time: '10/23 08:20', state: '运行中' },
-        { id: 'r-5d20', parent: 'r-8e02', role: '审查员', where: 'T-11', run: 'codex · gpt-6.1-sol · high', time: '10/23 10:01', state: '运行中' },
-        { id: 'r-a3f9', parent: 'r-8e02', role: 'worker', where: 'T-12', run: 'codex · gpt-6.1-sol · high', time: '10/23 10:11', state: '运行中' },
+        { id: 'r-2a6e', parent: 'r-8e02', role: 'worker', where: 'T-11', run: 'codex · gpt-6.2-sol · high', time: '10/23 08:20', state: '运行中' },
+        { id: 'r-5d20', parent: 'r-8e02', role: '审查员', where: 'T-11', run: 'codex · gpt-6.2-sol · high', time: '10/23 10:01', state: '运行中' },
+        { id: 'r-a3f9', parent: 'r-8e02', role: 'worker', where: 'T-12', run: 'codex · gpt-6.2-sol · high', time: '10/23 10:11', state: '运行中' },
       ],
       // 复盘：默认每周一 09:00、Claude Code · claude-opus-5-5 · medium，开启前不跑（retrospective.ts）。
       retro: { enabled: false, weekday: 1, time: '09:00', runner: 'Claude Code · claude-opus-5-5 · medium', runs: [
@@ -350,7 +350,7 @@
             <label>模型<input data-exec-field="model" data-fk="exec:model" required value="${esc(draft.model)}"></label>
             <label>思考强度<input data-exec-field="effort" data-fk="exec:effort" required value="${esc(draft.effort)}"></label>
             <label class="execution-fast"><input type="checkbox" data-exec-field="fast" data-fk="exec:fast" ${draft.fast ? 'checked' : ''}>Fast</label>
-            <p>模型名和思考强度按 CLI 的写法填写，例如 gpt-6.1-sol 与 high。</p>
+            <p>模型名和思考强度按 CLI 的写法填写，例如 gpt-6.2-sol 与 high。</p>
             <button data-fk="exec:save">保存</button>
             ${ui.execMessage ? `<p role="status">${esc(ui.execMessage)}</p>` : ''}
           </form></section>

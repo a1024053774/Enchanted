@@ -830,7 +830,7 @@ workspace-write、模型和思考强度默认见设置（可改）、显式 serv
 模型、思考强度与 Fast 按角色（worker、reviewer、monitor、构思主控 ideation、执行主控 executor）
 保存在 a2a 自己的 SQLite 库。设置（齿轮或 ⌘,）里的“主控派发的默认模型”保存后，只影响之后启动的会话；
 已打开的终端、运行中的会话和用户在终端里自己启动的 CLI 不受影响。
-worker、reviewer、monitor 出厂选择为 Codex `gpt-6.1-sol` / `high` / Fast 关闭。
+worker、reviewer、monitor 出厂选择为 Codex `gpt-6.2-sol` / `high` / Fast 关闭。
 两个主控沿用 Claude 入口的出厂选择 `claude-haiku-5-5` / `low` / Fast 关闭。
 逐字段优先级为派发覆盖参数 > 角色设置 > 对应角色的出厂默认。
 
@@ -839,8 +839,8 @@ worker、reviewer、monitor 出厂选择为 Codex `gpt-6.1-sol` / `high` / Fast 
 
 ```sh
 node workbench/src/gates/cli.ts --state /绝对路径/state execution_settings
-node workbench/src/gates/cli.ts --state /绝对路径/state execution_settings_save --role worker --model gpt-6.1-sol --effort high --fast false
-node workbench/src/gates/cli.ts --state /绝对路径/state dispatch --task T-112-1 --runtime-mode workspace-write --model gpt-6.1-sol --effort xhigh --fast true
+node workbench/src/gates/cli.ts --state /绝对路径/state execution_settings_save --role worker --model gpt-6.2-sol --effort high --fast false
+node workbench/src/gates/cli.ts --state /绝对路径/state dispatch --task T-112-1 --runtime-mode workspace-write --model gpt-6.2-sol --effort xhigh --fast true
 ```
 
 `run --wait-seconds N` 同样支持 `--model`、`--effort`、`--fast true|false`。

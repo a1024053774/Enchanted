@@ -25,7 +25,7 @@ export function ExecutionSettings() {
     <label>模型<input value={draft?.model ?? ''} required disabled={busy || !draft} onChange={event => setDraft({ ...draft!, model: event.target.value })} /></label>
     <label>思考强度<input value={draft?.effort ?? ''} required disabled={busy || !draft} onChange={event => setDraft({ ...draft!, effort: event.target.value })} /></label>
     <label className="execution-fast"><input type="checkbox" checked={draft?.fast ?? false} disabled={busy || !draft} onChange={event => setDraft({ ...draft!, fast: event.target.checked })} />Fast</label>
-    <p>模型名和思考强度按 CLI 的写法填写，例如 gpt-6.1-sol 与 high。</p>
+    <p>模型名和思考强度按 CLI 的写法填写，例如 gpt-6.2-sol 与 high。</p>
     <button disabled={busy || !draft}>{busy ? '保存中…' : '保存'}</button>
     {message && <p role="status">{message}</p>}
   </form>;

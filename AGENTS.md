@@ -65,9 +65,9 @@
 ## 主控、worker 和 monitor
 
 - 主控由用户指定：2026-10-06 起由 Claude Code 担任（此前为 `gpt-6-astra` max reasoning）；2026-10-09 起分为构思主控与执行主控，二者都由 Claude Code 担任。执行主控在已批准范围内经工作台门禁分派任务（2026-10-27 起不再经 Herdr）、读取当前状态、回收不再需要的 worker，并汇总证据。
-- worker、reviewer、monitor 的模型与思考强度不写死：出厂默认是 Codex `gpt-6.1-sol` high、普通速度（不传 Fast），由工作台设置按角色保存，用户可随时改，主控派发时也可按用户在聊天里的要求覆盖（T-112，用户 2026-10-20："这个不要写死,用户可以自行修改,也可以在和主控聊天时,主控来选择,而不是写死 effort"）；门禁只记录完整启动 argv，不按固定值拒绝。worker 只处理分配的 task/attempt，不得自行扩大范围或接管其他任务。2026-10-19 用户定默认为 `gpt-6.1-sol` high（"好了,以后都用 6.1 sol high"），不用 `gpt-6-astra`。本期 T-113 页面由 Claude 模型做是用户指定的一次例外。
+- worker、reviewer、monitor 的模型与思考强度不写死：出厂默认是 Codex `gpt-6.2-sol` high、普通速度（不传 Fast），由工作台设置按角色保存，用户可随时改，主控派发时也可按用户在聊天里的要求覆盖（T-112，用户 2026-10-20："这个不要写死,用户可以自行修改,也可以在和主控聊天时,主控来选择,而不是写死 effort"）；门禁只记录完整启动 argv，不按固定值拒绝。worker 只处理分配的 task/attempt，不得自行扩大范围或接管其他任务。2026-10-19 用户定默认为 `gpt-6.1-sol` high（"好了,以后都用 6.1 sol high"），不用 `gpt-6-astra`；2026-12-03 用户换为 `gpt-6.2-sol`（"调用的都是 6.1sol,该换成 6.2sol 了"），强度与速度档不变。本期 T-113 页面由 Claude 模型做是用户指定的一次例外。
 - reviewer 默认与 worker 使用同一个模型（取设置），每次交付新开干净会话，只读；不得 submit 或集成。
-- monitor 默认 `gpt-6.1-sol` high reasoning（取设置），只读观察、记录和报警；不得 claim、submit、integration 或宣布成功。
+- monitor 默认 `gpt-6.2-sol` high reasoning（取设置），只读观察、记录和报警；不得 claim、submit、integration 或宣布成功。
 - 主控不能绕过 claim、submit、acceptance、integration 门禁，也不能用终端 `idle`/`done` 或模型自报替代业务验收。
 - 主控可以自主进行日常分派、状态检查、策略内重试和回收。
 - 新建 worker 必须保存完整启动 argv（含模型与思考强度）；不把请求配置当作供应商实际 tier 的证明。
@@ -95,10 +95,9 @@
 - `project-map`：地图、术语表、ticket、spec、tracer-bullet build slice，以及每次 session 的 status。
 - `reality-first-engineering`：架构或大范围实现前，区分事实/推断/未知并设计最小可证伪探针。
 - `evidence-first-testing`：修复缺陷、改变行为或添加验收时，先保留真实入口的失败证据和反事实。
-- `design-integrity-review`：候选变更引入异常吞噬、fallback/retry、兼容分支或平行 API 时，由实现者在完成检查点自查（2026-11-03 起不再另开只读审查会话）。
-- `behavioral-acceptance-review`：触及 eval、benchmark、公开 API 或 Agent 用户行为时，检查独立 oracle 和已知坏实现。
+- `design-integrity-review`、`behavioral-acceptance-review`：什么时候跑、查多深，按全局指令的 Skill 路由表和 Review depth，这里不重复。
 - `document-writing`：所有项目文档起草、改写和编码交付。
-- `frontend-less-ai-tone`、`same-visual-family`：工作台的界面文案、视觉方向，以及多来源界面的拼装。
+- `frontend-production`：工作台的界面文案、视觉方向，以及多来源界面的拼装。
 - `grilling`：只用于决策会话；写完 canonical artifact 和 handoff 后停止，不在 grilling session 内实现。
 
 ## 设计与变更原则
